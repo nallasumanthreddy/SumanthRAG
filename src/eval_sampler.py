@@ -29,6 +29,8 @@ def main():
     pool = [c for v in by_sec.values() for c in v]
     rng.shuffle(pool)           # uniform over chunks == proportional to section size
     used, rows, n = set(), [], 0
+    def sec(c):  # handbook nests one level deeper than the catalog
+        return (c["doc_id"], tuple(c["heading_path"][:2 if c["doc_id"] == "SH2026" else 1]))
     def take(pred=lambda c: True):
         for c in pool:
             if c["chunk_id"] not in used and pred(c):
@@ -41,8 +43,6 @@ def main():
                 if qtype == "unanswerable":
                     rows.append([iid, split, qtype, "", "", "Write a plausible graduate-student question whose answer is NOT in the corpus; run `python -m src.eval_validate --check-absent \"<keywords>\"` to confirm."])
                 elif qtype == "multihop":
-                    def sec(c):  # handbook nests one level deeper than the catalog
-                        return (c["doc_id"], tuple(c["heading_path"][:2 if c["doc_id"] == "SH2026" else 1]))
                     free = [c for c in pool if c["chunk_id"] not in used]
                     a = next(c for c in free if sum(sec(x) == sec(c) for x in free) >= 2)
                     used.add(a["chunk_id"])
@@ -53,6 +53,16 @@ def main():
                     note = ("Write a question that SOUNDS answerable from this passage's topic but asks for a detail it does not contain."
                             if qtype == "nearmiss" else "Write a question answered by this passage alone.")
                     rows.append([iid, split, qtype, a["chunk_id"], "", f'{" > ".join(a["heading_path"])} -- {note}'])
+    # Spare multi-hop pairs, drawn from the SAME seeded sequence after the plan. Used in order (S1, S2, ...)
+    # only when a planned pair has no natural link (REDRAW) - never hand-picked.
+    spares = []
+    for k in range(6):
+        free = [c for c in pool if c["chunk_id"] not in used]
+        a = next(c for c in free if sum(sec(x) == sec(c) for x in free) >= 2)
+        used.add(a["chunk_id"]); b = take(lambda c: sec(c) == sec(a))
+        spares.append([f"S{k+1}", a["chunk_id"], b["chunk_id"], f'{" > ".join(a["heading_path"])} + {" > ".join(b["heading_path"])}'])
+    with open(ROOT / "eval/authoring_spares.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(["spare_id", "source_chunk_1", "source_chunk_2", "sections"]); w.writerows(spares)
     with open(ROOT / "eval/authoring_plan.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["item_id", "split", "type", "source_chunk_1", "source_chunk_2", "guidance"]); w.writerows(rows)
     print(f"{len(rows)} rows written (seed={seed}, eligible chunks={len(C)})")
