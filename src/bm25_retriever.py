@@ -25,9 +25,20 @@ class BM25Retriever:
         # Index the heading path + body: headings carry much of the policy vocabulary.
         self.index = BM25Okapi([tokenize(c["text"], b) for c in self.chunks], k1=b["k1"], b=b["b"])
 
-    def search(self, query, k=5):
+    def max_score(self, q_tokens):
+        """Upper bound of the BM25 score for this query: each term contributes at most idf*(k1+1).
+        Dividing by it puts queries of different length/rarity on one 0-1 scale (gate 1)."""
+        import math
+        k1 = self.cfg["bm25"]["k1"]
+        n = self.index.corpus_size
+        oov = math.log((n + 0.5) / 0.5)   # idf of a term that occurs in no chunk: it counts against the query
+        return sum(max(self.index.idf.get(t, oov), 0.0) * (k1 + 1) for t in q_tokens)
+
+    def search(self, query, k=5, doc_filter=None):
         q = tokenize(query, self.cfg["bm25"])
         scores = self.index.get_scores(q)
+        if doc_filter:
+            scores = [s if self.chunks[i]["doc_id"] == doc_filter else float("-inf") for i, s in enumerate(scores)]
         order = sorted(range(len(scores)), key=lambda i: (-scores[i], self.chunks[i]["chunk_id"]))[:k]
         return [{"rank": r + 1, "chunk_id": self.chunks[i]["chunk_id"], "score": round(float(scores[i]), 3),
                  "doc_id": self.chunks[i]["doc_id"], "pages": [self.chunks[i]["page_start"], self.chunks[i]["page_end"]],
