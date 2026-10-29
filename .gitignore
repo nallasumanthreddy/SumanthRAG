@@ -9,3 +9,8 @@ indexes/
 __pycache__/
 .pytest_cache/
 *.pyc
+
+# Milestone 3
+dist/
+.venv/
+indexes/
