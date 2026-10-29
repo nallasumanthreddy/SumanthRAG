@@ -42,6 +42,28 @@ def git_commit():
     except Exception:
         return "no-git"
 
+def git_dirty():
+    try:
+        out = subprocess.check_output(["git", "status", "--porcelain", "--", "src", "configs", "prompts"],
+                                      cwd=ROOT, stderr=subprocess.DEVNULL).decode().strip()
+        return bool(out)
+    except Exception:
+        return None
+
+def code_sha():
+    """Content hash of everything that changes behaviour: code, configs, prompts.
+    Recorded in every run so a result is traceable even without git (M2 feedback)."""
+    h = hashlib.sha256()
+    for sub in ("src", "configs", "prompts"):
+        for p in sorted((ROOT / sub).rglob("*")):
+            if p.is_file() and p.suffix in {".py", ".json", ".txt"} and "__pycache__" not in p.parts:
+                h.update(str(p.relative_to(ROOT)).replace("\\", "/").encode())
+                h.update(p.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:12]
+
+def code_revision():
+    return {"git_commit": git_commit(), "git_dirty": git_dirty(), "code_sha": code_sha()}
+
 def write_jsonl(rel, rows):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -57,7 +79,7 @@ def log_run(kind, payload, rel="results/runs.jsonl"):
     """Append one experiment record. Every result in the report must trace to a run_id here."""
     rec = {"run_id": f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}",
            "kind": kind, "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-           "git_commit": git_commit(), **payload}
+           **code_revision(), **payload}
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     with open(p, "a", encoding="utf-8") as f:
