@@ -1,0 +1,10 @@
+# Python 3.10+ ; versions pinned to the Milestone 2 environment
+pymupdf==1.28.2
+rank-bm25==0.2.2
+numpy==2.2.6
+pytest>=8
+# Milestone 3 (dense / hybrid / generation) -- pinned when installed
+# sentence-transformers  (BAAI/bge-small-en-v1.5, BAAI/bge-reranker-base)
+# faiss-cpu
+# fastapi, uvicorn
+# ollama (local server; models: llama3.1:8b-instruct-q4_K_M, fallback llama3.2:3b-instruct-q4_K_M)
