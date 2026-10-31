@@ -8,7 +8,7 @@
 | Working title | PolicyRAG: a grounded, abstention-aware assistant for ATU graduate policy |
 | GitHub repository | https://github.com/nallasumanthreddy/SumanthRAG |
 | Demo video | *[add link after recording]* |
-| Commit the results came from | `1456ac4` (recorded in each `run_config.json`, working tree dirty; see §9) |
+| Code the results came from | code hash `fb5b85bc8da4` (run records name commit `1456ac4`, which is not in the submitted history; see §9) |
 
 ---
 
@@ -79,9 +79,9 @@ Numbers are from `summary.md`, `metrics_auto.json` and `metrics_scored.json` in 
 | False refusals (answerable) | 1/6 (0.167) | 0/6 |
 | Answers with a citation | 1.0 | 0.0 |
 | Median / p95 latency | 107.6 s / 178.4 s | 22.6 s / 29.7 s |
-| Hand-scored correctness (0 to 2) | 1.6 (n = 5) | 0.5 (n = 6) |
-| Hand-scored faithfulness (0/1) | 1.0 (n = 7) | 0.0 (n = 9) |
-| Hand-scored citation accuracy (0/1) | 1.0 (n = 5) | 0.0 (n = 9) |
+| Rubric-scored (AI draft) correctness (0 to 2) | 1.6 (n = 5) | 0.5 (n = 6) |
+| Rubric-scored (AI draft) faithfulness (0/1) | 1.0 (n = 7) | 0.0 (n = 9) |
+| Rubric-scored (AI draft) citation accuracy (0/1) | 1.0 (n = 5) | 0.0 (n = 9) |
 
 **Demo run `20261029-053229-demo-1201` (n = 6; 3 answerable, 3 not)**
 
@@ -93,9 +93,9 @@ Numbers are from `summary.md`, `metrics_auto.json` and `metrics_scored.json` in 
 | False refusals | 1/3 (0.333) | 0/3 |
 | Answers with a citation | 1.0 | 0.0 |
 | Median / p95 latency | 93.0 s / 259.9 s | 9.9 s / 17.7 s |
-| Hand-scored correctness (0 to 2) | 1.5 (n = 2) | 0.0 (n = 3) |
-| Hand-scored faithfulness | 0.333 (n = 3) | 0.0 (n = 5) |
-| Hand-scored citation accuracy | 0.5 (n = 2) | 0.0 (n = 5) |
+| Rubric-scored (AI draft) correctness (0 to 2) | 1.5 (n = 2) | 0.0 (n = 3) |
+| Rubric-scored (AI draft) faithfulness | 0.333 (n = 3) | 0.0 (n = 5) |
+| Rubric-scored (AI draft) citation accuracy | 0.5 (n = 2) | 0.0 (n = 5) |
 
 **What the results show.** Retrieval removed the confident wrong answers: Condition 0 invented a 300-page print limit, a 50% tuition discount and a shuttle timetable, while Condition A refused or referred. Condition A's answers were cited and, when it answered, mostly grounded. Retrieval is not yet good: the gold passage is first for only 42% of dev items, and a correct passage at rank 1 was still not enough for D02. **What they do not show:** with 10 and 6 items, none of these differences is statistically meaningful, the scored means rest on 2 to 9 items, and nothing is claimed about the locked test set. The scores in the correctness, faithfulness and citation rows were prepared by an AI assistant against the rubric in `src/metrics.py` and are marked as drafts in each `scoring_sheet.csv`; see §11.
 
@@ -147,7 +147,7 @@ Word overlap caught none of the 6 wrong-condition sentences. Overall the check p
 | Corpus | 2 PDFs, SHA-256 in `configs/corpus_manifest.json` |
 | Decoding | temperature 0, seed 13 |
 | Hardware | 14 logical cores, 15.4 GB RAM, no GPU, 4.4 tokens/s (`reports/hardware.json`; Linux 6.18 on WSL2, Python 3.12.16) |
-| Git commit recorded | `1456ac4`, `git_dirty: true` |
+| Git commit recorded | `1456ac4`, `git_dirty: true` (this commit is not in the submitted history; use the code hash) |
 
 **Limit, stated plainly.** The M3 runs were made with uncommitted code changes (`git_dirty: true`). They have **not** been re-run after committing, so the code hash `fb5b85bc8da4` is the reliable identifier of the code that produced them, not the commit. The scoring sheets were completed after the runs and logged as `20261029-144553-88be5b` (dev) and `20261029-144553-c02832` (demo).
 
