@@ -49,7 +49,7 @@ macOS/Linux: `bash scripts/run_m3.sh [--dense]`.
 | One question (CLI) | `python -m src.ask "..." [--condition H:answer_v2] [--doc GC2627\|SH2026] [--json]` (condition = `0\|A\|B\|H[:prompt]`; final M4 system is `H:answer_v2`, M3 baseline is `A`) |
 | Web UI + API | `python -m uvicorn src.api:app --port 8000` (`GET /health`, `POST /query`) |
 | Run a question set | `python -m src.run_eval --split demo\|dev --conditions A,0[,B]` |
-| Milestone 4 protocol run | `powershell -ExecutionPolicy Bypass -File scriptsun_m4.ps1 -Phase dev\|test` (protocol: `docs/m4_protocol.md`) |
+| Milestone 4 protocol run | `powershell -ExecutionPolicy Bypass -File scripts\run_m4.ps1 -Phase dev\|test` (protocol: `docs/m4_protocol.md`) |
 | Retrieval-only A/B/H | `python -m src.retrieval_eval --split dev` (test needs `--final`) |
 | Compare conditions (CIs, paired tests, error categories) | `python -m src.compare results/eval/<run> --baseline A --out results/compare/<name>` |
 | Gate-1 sensitivity | `python -m src.threshold_sweep results/eval/<run> --condition A` |
