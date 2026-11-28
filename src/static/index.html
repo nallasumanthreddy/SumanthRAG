@@ -27,7 +27,7 @@
   <textarea id="q" maxlength="500" required placeholder="e.g. How many graduate credit hours can I transfer in?"></textarea>
   <div class="row">
     <label class="meta">Documents <select id="doc"><option value="">Both</option><option value="GC2627">Graduate Catalog</option><option value="SH2026">Student Handbook</option></select></label>
-    <label class="meta">Condition <select id="cond"><option value="A">A - BM25 (baseline)</option><option value="0">0 - no retrieval (reference)</option><option value="B">B - dense (if installed)</option></select></label>
+    <label class="meta">Condition <select id="cond"><option value="A:answer_v2">A + prompt v2 (Milestone 4)</option><option value="A">A - BM25, prompt v1 (M3 baseline)</option><option value="H:answer_v2">H - hybrid + prompt v2 (if installed)</option><option value="B">B - dense (if installed)</option><option value="0">0 - no retrieval (reference)</option></select></label>
     <button id="go">Ask</button><span id="busy" class="meta"></span>
   </div>
 </form>
@@ -45,18 +45,19 @@ document.getElementById("f").addEventListener("submit", async e => {
   try {
     const r = await fetch("/query", {method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({question: document.getElementById("q").value, doc_filter: document.getElementById("doc").value || null, condition: document.getElementById("cond").value})});
-    const d = await r.json(); if (!r.ok) throw new Error(d.detail || r.statusText);
+    let d; try { d = await r.json(); } catch { throw new Error(`Server error ${r.status} ${r.statusText}`); }
+    if (!r.ok) throw new Error(Array.isArray(d.detail) ? d.detail.map(x => x.msg).join("; ") : (d.detail || r.statusText));
     const cites = d.citations.map(c => `<li><code>${esc(c.chunk_id)}</code> ${esc(c.doc)} - ${esc(c.section)} - p. ${esc(c.pages?.[0])}${c.supplied ? "" : " <span class='err'>(not among retrieved passages)</span>"}</li>`).join("");
     const pass = d.passages.map((p,i) => `<details><summary>[${i+1}] <code>${esc(p.chunk_id)}</code> score ${esc(p.score)} - ${esc(p.heading)}</summary><div class="p">${esc(p.body)}</div><div class="meta">${esc(p.doc_title)}, p. ${esc(p.pages[0])}</div></details>`).join("");
     const sup = d.support ? `<p class="meta">Support check (diagnostic only, not used to refuse): ${d.support.n_flagged}/${d.support.n_sentences} sentences flagged</p>` : "";
     out.innerHTML = `<div class="card ${esc(d.outcome)}"><span class="tag">${label[d.outcome]}</span>
-      <div>${esc(d.answer)}</div>
+      <div>${esc(d.answer)}</div>${d.generation && d.generation.evidence ? `<h3>Evidence quoted by the model</h3><div class="p">${esc(d.generation.evidence)}</div>` : ""}
       <h3>Citations</h3>${cites ? `<ul>${cites}</ul>` : "<p class='meta'>None</p>"}
       <h3>Retrieved passages</h3>${pass || "<p class='meta'>None (condition 0 uses no retrieval)</p>"}
       <h3>Signals</h3><p class="meta">abstained: <b>${d.abstained}</b> - status: ${esc(d.status)} - top normalized retrieval score: ${esc(d.gate1.top_score_norm)} (uncalibrated; gate 1 threshold ${esc(d.gate1.tau)}) - ${(d.latency_ms/1000).toFixed(1)} s</p>${sup}
       <p class="meta">condition ${esc(d.versions.condition)} - ${esc(d.versions.model)} ${esc(d.versions.digest)} - prompt ${esc(d.versions.prompt_version)} - code ${esc(d.versions.code_sha)}</p>
       <p class="adv">&#9888; ${esc(d.advisory)}</p></div>`;
-  } catch (err) { out.innerHTML = `<div class="card refused"><span class="tag">ERROR</span><div>${esc(err.message)}</div></div>`; }
+  } catch (err) { out.innerHTML = `<div class="card refused"><span class="tag">ERROR</span><div>${esc(err.message)}</div><p class="meta">Nothing was answered. If the model is not running, start Ollama and try again.</p></div>`; }
   btn.disabled = false; busy.textContent = "";
 });
 </script>
