@@ -27,7 +27,7 @@
   <textarea id="q" maxlength="500" required placeholder="e.g. How many graduate credit hours can I transfer in?"></textarea>
   <div class="row">
     <label class="meta">Documents <select id="doc"><option value="">Both</option><option value="GC2627">Graduate Catalog</option><option value="SH2026">Student Handbook</option></select></label>
-    <label class="meta">Condition <select id="cond"><option value="A:answer_v2">A + prompt v2 (Milestone 4)</option><option value="A">A - BM25, prompt v1 (M3 baseline)</option><option value="H:answer_v2">H - hybrid + prompt v2 (if installed)</option><option value="B">B - dense (if installed)</option><option value="0">0 - no retrieval (reference)</option></select></label>
+    <label class="meta">Condition <select id="cond"><option value="H:answer_v2">H - hybrid + prompt v2 (final, M4)</option><option value="A:answer_v2">A - BM25 + prompt v2 (no dense install needed)</option><option value="A">A - BM25, prompt v1 (M3 baseline)</option><option value="B">B - dense (if installed)</option><option value="0">0 - no retrieval (reference)</option></select></label>
     <button id="go">Ask</button><span id="busy" class="meta"></span>
   </div>
 </form>

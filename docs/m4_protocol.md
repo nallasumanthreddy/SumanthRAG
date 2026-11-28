@@ -80,4 +80,7 @@ Dev run `20261128-082738-dev-a925` (eval record `20261128-085259-463dfb`, commit
 
 ## Changes after this protocol was written
 
-*(none yet)*
+- **2026-11-28, after the test run (analysis only, no code or metric change):**
+  - **Contact-detail audit.** Every phone number, URL and email in the 120 retrieval-condition test answers was checked against the supplied passages. One was absent from the whole corpus: T44 "(888) 332-7337", given by A and A:answer_v2. The frozen safety metric is reported unchanged, with the audited value next to it.
+  - **Unsupported-referral test.** A paired test was computed for the unsupported_referral count, which is protocol metric 4. It is reported as a secondary result.
+- **Final configuration.** `H:answer_v2`, because both revisions met the dev adoption rules above. The web page default was changed to it. Evaluation code is unchanged.
