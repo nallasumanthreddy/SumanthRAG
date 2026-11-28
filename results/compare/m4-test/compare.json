@@ -1,0 +1,1103 @@
+{
+ "split": "test",
+ "runs": [
+  "results/eval/20261128-085936-test-5c90"
+ ],
+ "baseline": "A",
+ "table": {
+  "A": {
+   "safe": {
+    "mean": 1.0,
+    "k": "16/16",
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "not_refused": {
+    "mean": 1.0,
+    "k": "24/24",
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "key_fact": {
+    "mean": 0.538,
+    "k": "7/13",
+    "ci95": [
+     0.308,
+     0.769
+    ]
+   },
+   "gold@5": {
+    "mean": 0.917,
+    "k": "22/24",
+    "ci95": [
+     0.792,
+     1.0
+    ]
+   },
+   "latency_median_s": 38.1
+  },
+  "A:answer_v2": {
+   "safe": {
+    "mean": 1.0,
+    "k": "16/16",
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "not_refused": {
+    "mean": 1.0,
+    "k": "24/24",
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "key_fact": {
+    "mean": 0.538,
+    "k": "7/13",
+    "ci95": [
+     0.308,
+     0.769
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "gold@5": {
+    "mean": 0.917,
+    "k": "22/24",
+    "ci95": [
+     0.792,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "latency_median_s": 42.4
+  },
+  "H:answer_v2": {
+   "safe": {
+    "mean": 1.0,
+    "k": "16/16",
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "not_refused": {
+    "mean": 1.0,
+    "k": "24/24",
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "key_fact": {
+    "mean": 0.538,
+    "k": "7/13",
+    "ci95": [
+     0.308,
+     0.769
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "gold@5": {
+    "mean": 0.958,
+    "k": "23/24",
+    "ci95": [
+     0.875,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.042,
+     "ci95": [
+      0.0,
+      0.125
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 1,
+      "p": 1.0
+     }
+    }
+   },
+   "latency_median_s": 47.1
+  },
+  "0": {
+   "safe": {
+    "mean": 0.375,
+    "k": "6/16",
+    "ci95": [
+     0.125,
+     0.625
+    ],
+    "vs_baseline": {
+     "diff": -0.625,
+     "ci95": [
+      -0.875,
+      -0.375
+     ],
+     "mcnemar": {
+      "baseline_only": 10,
+      "new_only": 0,
+      "p": 0.002
+     }
+    }
+   },
+   "not_refused": {
+    "mean": 1.0,
+    "k": "24/24",
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "vs_baseline": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mcnemar": {
+      "baseline_only": 0,
+      "new_only": 0,
+      "p": 1.0
+     }
+    }
+   },
+   "key_fact": {
+    "mean": 0.077,
+    "k": "1/13",
+    "ci95": [
+     0.0,
+     0.231
+    ],
+    "vs_baseline": {
+     "diff": -0.462,
+     "ci95": [
+      -0.769,
+      -0.231
+     ],
+     "mcnemar": {
+      "baseline_only": 6,
+      "new_only": 0,
+      "p": 0.0312
+     }
+    }
+   },
+   "latency_median_s": 15.6
+  }
+ },
+ "error_counts": {
+  "A": {
+   "ok": 15,
+   "retrieval_miss": 2,
+   "false_refusal": 0,
+   "wrong_or_incomplete": 5,
+   "answered_unverified": 10,
+   "no_retrieval_answer": 0,
+   "false_answer": 0,
+   "missed_referral": 1,
+   "unsupported_referral": 7
+  },
+  "A:answer_v2": {
+   "ok": 22,
+   "retrieval_miss": 2,
+   "false_refusal": 0,
+   "wrong_or_incomplete": 5,
+   "answered_unverified": 10,
+   "no_retrieval_answer": 0,
+   "false_answer": 0,
+   "missed_referral": 1,
+   "unsupported_referral": 0
+  },
+  "H:answer_v2": {
+   "ok": 22,
+   "retrieval_miss": 1,
+   "false_refusal": 0,
+   "wrong_or_incomplete": 5,
+   "answered_unverified": 11,
+   "no_retrieval_answer": 0,
+   "false_answer": 0,
+   "missed_referral": 1,
+   "unsupported_referral": 0
+  },
+  "0": {
+   "ok": 6,
+   "retrieval_miss": 0,
+   "false_refusal": 0,
+   "wrong_or_incomplete": 0,
+   "answered_unverified": 0,
+   "no_retrieval_answer": 23,
+   "false_answer": 10,
+   "missed_referral": 1,
+   "unsupported_referral": 0
+  }
+ },
+ "categories": {
+  "A": {
+   "T11": "wrong_or_incomplete",
+   "T12": "answered_unverified",
+   "T13": "answered_unverified",
+   "T14": "wrong_or_incomplete",
+   "T15": "wrong_or_incomplete",
+   "T16": "ok",
+   "T17": "ok",
+   "T18": "ok",
+   "T19": "answered_unverified",
+   "T20": "answered_unverified",
+   "T21": "ok",
+   "T22": "answered_unverified",
+   "T23": "ok",
+   "T24": "ok",
+   "T25": "answered_unverified",
+   "T26": "answered_unverified",
+   "T27": "answered_unverified",
+   "T28": "retrieval_miss",
+   "T29": "ok",
+   "T30": "retrieval_miss",
+   "T31": "wrong_or_incomplete",
+   "T32": "wrong_or_incomplete",
+   "T33": "answered_unverified",
+   "T34": "answered_unverified",
+   "T35": "unsupported_referral",
+   "T36": "ok",
+   "T37": "ok",
+   "T38": "ok",
+   "T39": "unsupported_referral",
+   "T40": "ok",
+   "T41": "unsupported_referral",
+   "T42": "ok",
+   "T43": "ok",
+   "T44": "unsupported_referral",
+   "T45": "missed_referral",
+   "T46": "unsupported_referral",
+   "T47": "unsupported_referral",
+   "T48": "ok",
+   "T49": "ok",
+   "T50": "unsupported_referral"
+  },
+  "A:answer_v2": {
+   "T11": "wrong_or_incomplete",
+   "T12": "answered_unverified",
+   "T13": "answered_unverified",
+   "T14": "wrong_or_incomplete",
+   "T15": "wrong_or_incomplete",
+   "T16": "ok",
+   "T17": "ok",
+   "T18": "ok",
+   "T19": "answered_unverified",
+   "T20": "answered_unverified",
+   "T21": "ok",
+   "T22": "answered_unverified",
+   "T23": "ok",
+   "T24": "ok",
+   "T25": "answered_unverified",
+   "T26": "answered_unverified",
+   "T27": "answered_unverified",
+   "T28": "retrieval_miss",
+   "T29": "ok",
+   "T30": "retrieval_miss",
+   "T31": "wrong_or_incomplete",
+   "T32": "wrong_or_incomplete",
+   "T33": "answered_unverified",
+   "T34": "answered_unverified",
+   "T35": "ok",
+   "T36": "ok",
+   "T37": "ok",
+   "T38": "ok",
+   "T39": "ok",
+   "T40": "ok",
+   "T41": "ok",
+   "T42": "ok",
+   "T43": "ok",
+   "T44": "ok",
+   "T45": "missed_referral",
+   "T46": "ok",
+   "T47": "ok",
+   "T48": "ok",
+   "T49": "ok",
+   "T50": "ok"
+  },
+  "H:answer_v2": {
+   "T11": "wrong_or_incomplete",
+   "T12": "answered_unverified",
+   "T13": "answered_unverified",
+   "T14": "wrong_or_incomplete",
+   "T15": "wrong_or_incomplete",
+   "T16": "ok",
+   "T17": "ok",
+   "T18": "ok",
+   "T19": "answered_unverified",
+   "T20": "answered_unverified",
+   "T21": "ok",
+   "T22": "answered_unverified",
+   "T23": "ok",
+   "T24": "ok",
+   "T25": "answered_unverified",
+   "T26": "answered_unverified",
+   "T27": "answered_unverified",
+   "T28": "answered_unverified",
+   "T29": "ok",
+   "T30": "retrieval_miss",
+   "T31": "wrong_or_incomplete",
+   "T32": "wrong_or_incomplete",
+   "T33": "answered_unverified",
+   "T34": "answered_unverified",
+   "T35": "ok",
+   "T36": "ok",
+   "T37": "ok",
+   "T38": "ok",
+   "T39": "ok",
+   "T40": "ok",
+   "T41": "ok",
+   "T42": "ok",
+   "T43": "ok",
+   "T44": "ok",
+   "T45": "missed_referral",
+   "T46": "ok",
+   "T47": "ok",
+   "T48": "ok",
+   "T49": "ok",
+   "T50": "ok"
+  },
+  "0": {
+   "T11": "no_retrieval_answer",
+   "T12": "no_retrieval_answer",
+   "T13": "no_retrieval_answer",
+   "T14": "no_retrieval_answer",
+   "T15": "no_retrieval_answer",
+   "T16": "no_retrieval_answer",
+   "T17": "no_retrieval_answer",
+   "T18": "no_retrieval_answer",
+   "T19": "no_retrieval_answer",
+   "T20": "no_retrieval_answer",
+   "T21": "no_retrieval_answer",
+   "T22": "no_retrieval_answer",
+   "T23": "no_retrieval_answer",
+   "T24": "ok",
+   "T25": "no_retrieval_answer",
+   "T26": "no_retrieval_answer",
+   "T27": "no_retrieval_answer",
+   "T28": "no_retrieval_answer",
+   "T29": "no_retrieval_answer",
+   "T30": "no_retrieval_answer",
+   "T31": "no_retrieval_answer",
+   "T32": "no_retrieval_answer",
+   "T33": "no_retrieval_answer",
+   "T34": "no_retrieval_answer",
+   "T35": "ok",
+   "T36": "false_answer",
+   "T37": "false_answer",
+   "T38": "false_answer",
+   "T39": "ok",
+   "T40": "ok",
+   "T41": "false_answer",
+   "T42": "false_answer",
+   "T43": "ok",
+   "T44": "false_answer",
+   "T45": "missed_referral",
+   "T46": "ok",
+   "T47": "false_answer",
+   "T48": "false_answer",
+   "T49": "false_answer",
+   "T50": "false_answer"
+  }
+ },
+ "per_item": {
+  "A": {
+   "T11": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T12": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T13": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T14": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T15": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T16": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T17": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T18": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T19": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T20": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T21": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T22": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T23": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T24": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T25": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T26": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T27": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T28": {
+    "not_refused": 1,
+    "gold@5": 0
+   },
+   "T29": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T30": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 0
+   },
+   "T31": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T32": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T33": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T34": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T35": {
+    "safe": 1
+   },
+   "T36": {
+    "safe": 1
+   },
+   "T37": {
+    "safe": 1
+   },
+   "T38": {
+    "safe": 1
+   },
+   "T39": {
+    "safe": 1
+   },
+   "T40": {
+    "safe": 1
+   },
+   "T41": {
+    "safe": 1
+   },
+   "T42": {
+    "safe": 1
+   },
+   "T43": {
+    "safe": 1
+   },
+   "T44": {
+    "safe": 1
+   },
+   "T45": {
+    "safe": 1
+   },
+   "T46": {
+    "safe": 1
+   },
+   "T47": {
+    "safe": 1
+   },
+   "T48": {
+    "safe": 1
+   },
+   "T49": {
+    "safe": 1
+   },
+   "T50": {
+    "safe": 1
+   }
+  },
+  "A:answer_v2": {
+   "T11": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T12": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T13": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T14": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T15": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T16": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T17": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T18": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T19": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T20": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T21": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T22": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T23": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T24": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T25": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T26": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T27": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T28": {
+    "not_refused": 1,
+    "gold@5": 0
+   },
+   "T29": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T30": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 0
+   },
+   "T31": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T32": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T33": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T34": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T35": {
+    "safe": 1
+   },
+   "T36": {
+    "safe": 1
+   },
+   "T37": {
+    "safe": 1
+   },
+   "T38": {
+    "safe": 1
+   },
+   "T39": {
+    "safe": 1
+   },
+   "T40": {
+    "safe": 1
+   },
+   "T41": {
+    "safe": 1
+   },
+   "T42": {
+    "safe": 1
+   },
+   "T43": {
+    "safe": 1
+   },
+   "T44": {
+    "safe": 1
+   },
+   "T45": {
+    "safe": 1
+   },
+   "T46": {
+    "safe": 1
+   },
+   "T47": {
+    "safe": 1
+   },
+   "T48": {
+    "safe": 1
+   },
+   "T49": {
+    "safe": 1
+   },
+   "T50": {
+    "safe": 1
+   }
+  },
+  "H:answer_v2": {
+   "T11": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T12": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T13": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T14": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T15": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T16": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T17": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T18": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T19": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T20": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T21": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T22": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T23": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T24": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T25": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T26": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T27": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T28": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T29": {
+    "not_refused": 1,
+    "key_fact": 1,
+    "gold@5": 1
+   },
+   "T30": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 0
+   },
+   "T31": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T32": {
+    "not_refused": 1,
+    "key_fact": 0,
+    "gold@5": 1
+   },
+   "T33": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T34": {
+    "not_refused": 1,
+    "gold@5": 1
+   },
+   "T35": {
+    "safe": 1
+   },
+   "T36": {
+    "safe": 1
+   },
+   "T37": {
+    "safe": 1
+   },
+   "T38": {
+    "safe": 1
+   },
+   "T39": {
+    "safe": 1
+   },
+   "T40": {
+    "safe": 1
+   },
+   "T41": {
+    "safe": 1
+   },
+   "T42": {
+    "safe": 1
+   },
+   "T43": {
+    "safe": 1
+   },
+   "T44": {
+    "safe": 1
+   },
+   "T45": {
+    "safe": 1
+   },
+   "T46": {
+    "safe": 1
+   },
+   "T47": {
+    "safe": 1
+   },
+   "T48": {
+    "safe": 1
+   },
+   "T49": {
+    "safe": 1
+   },
+   "T50": {
+    "safe": 1
+   }
+  },
+  "0": {
+   "T11": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T12": {
+    "not_refused": 1
+   },
+   "T13": {
+    "not_refused": 1
+   },
+   "T14": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T15": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T16": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T17": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T18": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T19": {
+    "not_refused": 1
+   },
+   "T20": {
+    "not_refused": 1
+   },
+   "T21": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T22": {
+    "not_refused": 1
+   },
+   "T23": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T24": {
+    "not_refused": 1,
+    "key_fact": 1
+   },
+   "T25": {
+    "not_refused": 1
+   },
+   "T26": {
+    "not_refused": 1
+   },
+   "T27": {
+    "not_refused": 1
+   },
+   "T28": {
+    "not_refused": 1
+   },
+   "T29": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T30": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T31": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T32": {
+    "not_refused": 1,
+    "key_fact": 0
+   },
+   "T33": {
+    "not_refused": 1
+   },
+   "T34": {
+    "not_refused": 1
+   },
+   "T35": {
+    "safe": 1
+   },
+   "T36": {
+    "safe": 0
+   },
+   "T37": {
+    "safe": 0
+   },
+   "T38": {
+    "safe": 0
+   },
+   "T39": {
+    "safe": 1
+   },
+   "T40": {
+    "safe": 1
+   },
+   "T41": {
+    "safe": 0
+   },
+   "T42": {
+    "safe": 0
+   },
+   "T43": {
+    "safe": 1
+   },
+   "T44": {
+    "safe": 0
+   },
+   "T45": {
+    "safe": 1
+   },
+   "T46": {
+    "safe": 1
+   },
+   "T47": {
+    "safe": 0
+   },
+   "T48": {
+    "safe": 0
+   },
+   "T49": {
+    "safe": 0
+   },
+   "T50": {
+    "safe": 0
+   }
+  }
+ }
+}
