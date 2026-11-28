@@ -33,7 +33,7 @@ On the 10 dev questions, retrieval (Condition A, BM25) cut false answers on the 
 
 ## 3. What was built
 
-![Architecture](architecture_m2.png)
+![Architecture](architecture_m3.png)
 
 The generator, the gates, the API and the web page (`src/static/index.html`) are now real. The pipeline is `question -> retriever (0 none | A BM25 | B dense) -> gate 1 (score threshold, off in M3) -> Llama 3.1 8B via Ollama returning JSON {answer | refer | insufficient} (gate 2) -> citations + support check (diagnostic only) -> response -> log`. Dense retrieval (Condition B) is implemented but was not run in this milestone.
 
@@ -179,28 +179,25 @@ The use of AI assistance has been approved by the instructor.
 
 ## Appendix A: requirement coverage map
 
-| Item | Covered in |
-|---|---|
-| 1 Working repository | Title block, §3 |
-| 2 Run instructions | §3, README |
-| 3 Demo | Title block (video link) |
-| 4 Real input to cited output | §1, §3 |
-| 5 Evaluation questions and protocol | §5 |
-| 6 Initial results | §6 |
-| 7 Successes, failures, unexpected outputs | §7 |
-| 8 Threshold and support-check study | §8 |
-| 9 Versions recorded | §9 |
-| 10 Architecture | §3 |
-| 11 Departures from M1/M2 | §4 |
-| 12 Issues and next step | §10 |
-| 13 Response to M2 feedback | §2 |
-| 14 AI-use disclosure | §5, §11 |
-| 15 Packaging without raw PDFs | §2, README |
-| 16 Run logs | §9, Appendix B |
-| 17 Hand-scored sheets | §6, §11 |
-| 18 Instructor feedback table | §12 |
+Numbers refer to the Milestone 3 brief.
 
-*Items 13 to 18 are numbered to match the outline; check them against the brief's package list before submitting.*
+| Brief item | Covered in |
+|---|---|
+| 1–3 Data pipeline, AI model, end-to-end workflow | §3 |
+| 4 Input and output mechanism | §3 (CLI and web page) |
+| 5 Multiple representative cases retained | §5, §6, Appendix B |
+| 6 Initial metrics | §6 |
+| 7 Successes, failures, unexpected outputs | §7 |
+| 8 Versions recorded | §9 |
+| 9 Architecture and departures from M1/M2 | §3, §4 |
+| 10–12 Reliability first, reproducible run, next test | §8, §9, §10 |
+| 13 Working repository | Title block |
+| 14 Run instructions | §3, README |
+| 15 Demonstration | Title block (video link) |
+| 16 Results summary | §6 |
+| 17 Successes, failures, unexpected outputs | §7 |
+| 18 Architecture, issue list, next steps | §3, §10 |
+| 19–22 Visible evidence (execution, retained outputs, comparable baseline, history) | Video, `results/`, §9, git history |
 
 ## Appendix B: run IDs cited
 
@@ -208,10 +205,10 @@ The use of AI assistance has been approved by the instructor.
 |---|---|---|
 | `20261029-053217-a6c3d1` | eval_lock | §5 |
 | `20261029-053227-6fb1fd` | support_check_diagnostic | §8 |
-| `20261029-054520-50807d` | eval_run | §6 (matches the dev run; confirm against `runs.jsonl`) |
-| `20261029-054521-dev-9ce6` | eval folder | §6, §7, §8 |
-| `20261029-060738-0dbafe` | eval_run | §6 (confirm whether this is the demo run; its folder is `20261029-053229-demo-1201`) |
-| `20261029-053229-demo-1201` | eval folder | §6, §7 |
+| `20261029-054520-50807d` | eval_run (demo, conditions A and 0) | §6 |
+| `20261029-054521-dev-9ce6` | eval folder (dev) | §6, §7, §8 |
+| `20261029-060738-0dbafe` | eval_run (dev, conditions A and 0) | §6 |
+| `20261029-053229-demo-1201` | eval folder (demo) | §6, §7 |
 | `20261029-060741-2534c4` | threshold_sweep | §8 |
 | `20261029-144553-88be5b` | manual_scoring | §6 (dev scores) |
 | `20261029-144553-c02832` | manual_scoring | §6 (demo scores) |

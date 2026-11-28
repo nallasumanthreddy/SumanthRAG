@@ -60,7 +60,7 @@ macOS/Linux: `bash scripts/run_m3.sh [--dense]`.
 
 ## Evaluation data and leakage rules
 
-- `eval/authoring_plan.csv` assigns a randomly drawn passage (seed 13) to each of the 50 items: 10 dev and 40 test. The model writes every question and gold answer by hand in `eval/authoring_workbook.xlsx`.
+- `eval/authoring_plan.csv` assigns a randomly drawn passage (seed 13) to each of the 50 items: 10 dev and 40 test. The questions and gold answers were drafted with an AI assistant from those passages (`eval/_items_draft.py`), reviewed by the student and entered in `eval/authoring_workbook.xlsx` (see the AI-use disclosure in the milestone report).
 - The validator rejects empty or wrongly sized sets, wrong type counts, unknown chunk ids, demo look-alikes and dev/test near-duplicates. `--lock` refuses unless all 50 items pass.
 - `src.run_eval --split test` refuses to run without `--final` and `eval/LOCK.json` (Milestone 4 only).
 - `eval/demo_queries.jsonl` holds the six Milestone 2 demonstration queries. They are labelled for demonstration and are not part of the evaluation set.
@@ -79,7 +79,7 @@ Each record in `results/runs.jsonl` and each `results/eval/<run>/run_config.json
 - the retriever settings
 - the Ollama model name, **digest** and version
 
-`reports/environment_freeze.txt` records exact package versions. Decoding is deterministic (temperature 0, seed 13). Even so, quantised models can differ slightly across CPU and GPU builds, so all outputs are saved and scoring works from the saved files.
+`reports/environment_freeze.txt` records exact package versions of the project environment (`scripts/run_m3.ps1` / `run_m3.sh` regenerate it). Decoding is deterministic (temperature 0, seed 13). Even so, quantised models can differ slightly across CPU and GPU builds, so all outputs are saved and scoring works from the saved files.
 
 ## Secrets
 
