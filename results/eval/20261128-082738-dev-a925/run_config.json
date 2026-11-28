@@ -1,0 +1,149 @@
+{
+  "run_id": "20261128-082738-dev-a925",
+  "split": "dev",
+  "items_file": "eval/questions_dev.jsonl",
+  "items_sha256": "55b8bf71776afc3aa84dc958656b89b8af986428a9c38291d1bf09eee7dd4d1a",
+  "n_items": 10,
+  "conditions": {
+    "A": {
+      "condition": "A",
+      "top_k": 5,
+      "generation_config_id": "m3-baseline-v1",
+      "generation_config_hash": "ac6616007cb6",
+      "pipeline_config_hash": "22cc5ba2de67",
+      "chunks_sha256": "f564b1752b17c795",
+      "prompt_version": "answer_v1",
+      "prompt_sha": "d91a17c2f597",
+      "retriever": {
+        "condition": "A",
+        "retriever": "bm25",
+        "params": {
+          "k1": 1.5,
+          "b": 0.75,
+          "lowercase": true,
+          "token_pattern": "[a-z0-9]+",
+          "remove_stopwords": true,
+          "stemming": false
+        }
+      },
+      "generator": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "ollama_version": "0.40.16",
+        "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "8.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        }
+      },
+      "git_commit": "e3311a9",
+      "git_dirty": false,
+      "code_sha": "f76bf628af73"
+    },
+    "A:answer_v2": {
+      "condition": "A:answer_v2",
+      "top_k": 5,
+      "generation_config_id": "m3-baseline-v1",
+      "generation_config_hash": "ac6616007cb6",
+      "pipeline_config_hash": "22cc5ba2de67",
+      "chunks_sha256": "f564b1752b17c795",
+      "prompt_version": "answer_v2",
+      "prompt_sha": "cee404520e44",
+      "retriever": {
+        "condition": "A",
+        "retriever": "bm25",
+        "params": {
+          "k1": 1.5,
+          "b": 0.75,
+          "lowercase": true,
+          "token_pattern": "[a-z0-9]+",
+          "remove_stopwords": true,
+          "stemming": false
+        }
+      },
+      "generator": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "ollama_version": "0.40.16",
+        "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "8.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        }
+      },
+      "git_commit": "e3311a9",
+      "git_dirty": false,
+      "code_sha": "f76bf628af73"
+    },
+    "H:answer_v2": {
+      "condition": "H:answer_v2",
+      "top_k": 5,
+      "generation_config_id": "m3-baseline-v1",
+      "generation_config_hash": "ac6616007cb6",
+      "pipeline_config_hash": "22cc5ba2de67",
+      "chunks_sha256": "f564b1752b17c795",
+      "prompt_version": "answer_v2",
+      "prompt_sha": "cee404520e44",
+      "retriever": {
+        "condition": "H",
+        "retriever": "rrf(bm25, dense)",
+        "rrf_k": 60,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "lowercase": true,
+          "token_pattern": "[a-z0-9]+",
+          "remove_stopwords": true,
+          "stemming": false
+        },
+        "dense": {
+          "condition": "B",
+          "retriever": "dense",
+          "model": "BAAI/bge-small-en-v1.5",
+          "sentence_transformers": "6.3.0",
+          "index_cache": "dense_BAAI_bge-small-en-v1.5_f564b1752b17.npy"
+        }
+      },
+      "generator": {
+        "backend": "ollama",
+        "model": "llama3.1:8b",
+        "ollama_version": "0.40.16",
+        "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "llama",
+          "families": [
+            "llama"
+          ],
+          "parameter_size": "8.0B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 4096,
+          "runner": "ggml"
+        }
+      },
+      "git_commit": "e3311a9",
+      "git_dirty": false,
+      "code_sha": "f76bf628af73"
+    }
+  }
+}

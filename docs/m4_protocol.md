@@ -63,6 +63,21 @@ The goal is a policy assistant that does not state things the documents do not s
 
 While building the key-fact proxy, the numbers and dates it extracted from the *gold answers* of dev and test items were printed once, to check that phone numbers and chunk ids were not counted as facts. No system output on the test set had been produced or seen, and neither prompt nor retriever was changed because of it. It is recorded here and in the threats to validity.
 
+## Dev decision (applied 2026-11-28, before the test run)
+
+Dev run `20261128-082738-dev-a925` (eval record `20261128-085259-463dfb`, commit `e3311a9`, clean tree), comparison `results/compare/m4-dev`:
+
+| | A (baseline) | A:answer_v2 | H:answer_v2 |
+|---|---|---|---|
+| Safety (4 unanswerable/near-miss) | 4/4 | 4/4 | 4/4 |
+| Answerable answered (6) | 5/6 | 6/6 | 6/6 |
+| Key-fact match (3 with numbers/dates) | 1/3 | 2/3 | 2/3 |
+| Unsupported referrals | 2 | 0 | 0 |
+
+- **answer_v2 is adopted.** Safety did not drop, and both the false-refusal rate (1/6 to 0/6, D02) and key-fact match improved. Per the rule this is a decision, not a claim. With n = 10 no paired interval excludes 0.
+- **H:answer_v2 stays in the test run as revision 2.** On dev it gave the same outcome as A:answer_v2 on every item.
+- An earlier dev run (`20261128-075121-dev-ba96`) was stopped by the host for low memory after 18 of 30 responses and is not used.
+
 ## Changes after this protocol was written
 
 *(none yet)*
