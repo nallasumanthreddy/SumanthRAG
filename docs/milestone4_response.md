@@ -14,7 +14,7 @@
 
 ## 1. Summary
 
-Milestone 4 froze an evaluation protocol (`docs/m4_protocol.md`) before any test run. It then made two evidence-driven revisions to the Milestone 3 system: prompt **answer_v2**, which quotes the evidence before deciding, and **hybrid retrieval H**. Both were chosen on dev only. The baseline and both revisions, plus a no-retrieval reference, were then run once each on the locked 40-item test set, on one machine, at one recorded commit (`34607b8`, clean tree).
+Milestone 4 froze an evaluation protocol (`docs/m4_protocol.md`) before any test run. It then made two evidence-driven revisions to the Milestone 3 system: prompt **answer_v2**, which quotes the evidence before deciding, and **hybrid retrieval H**. Both were chosen on dev only. The baseline and both revisions, plus a no-retrieval reference, were then run once each on the locked 40-item test set, on one machine, at one recorded commit (`1452d1b`, clean tree).
 
 - **Safety and usefulness held, but did not measurably improve.** All three retrieval conditions avoided every invented detail flagged by the automatic metric (16/16) and answered every answerable item (24/24). Key-fact match was 7/13 for all three. On the primary metrics there is **no detectable difference at n = 40**.
 - **Ungrounded referrals disappeared.** On 7 of the 16 unanswerable items the baseline "referred" the student to a place that no passage mentions. Both answer_v2 conditions did this 0 times (paired difference +0.44 [0.19, 0.69], McNemar p = 0.016). This is a secondary metric (protocol metric 4), so it is reported as such.
@@ -106,17 +106,17 @@ Every response was assigned one category automatically by `src/compare.py`. Answ
 | # | Change | Evidence that motivated it | Tested by | Commit |
 |---|---|---|---|---|
 | 1 | Restore `prompts/` (no behaviour change) | Fresh clone could not load prompts | Unit tests; prompt hashes equal the M3 records | "Restore prompts/ …" |
-| 2 | Prompt **answer_v2**: evidence copied before the status | D02 refused with its gold passage at rank 1; the model never quoted it | Dev, then test: `A` vs `A:answer_v2` | `f31f615` |
-| 3 | answer_v2: refer only when a supplied passage names where to look; never name an office not in the passages | D07 and D08 "referred" to places that appear in no passage (counted safe, but misleading) | `unsupported_referral` count | `f31f615` |
-| 4 | answer_v2: answer every part; name the term or session when values differ | D05 answered one of two parts; DQ4 cited the right chunk but gave another session's date | Key-fact match, D05 and DQ4 | `f31f615` |
-| 5 | Hybrid retriever **H** | Dev recall@1 was 0.42 for BM25; the instructor suggested a dense comparison | Retrieval-only on dev and test; `A:answer_v2` vs `H:answer_v2` | `683636e` |
-| 6 | Error handling for an unavailable model | M3 crashed with a stack trace when Ollama was not running | Unit test `test_generator_down_raises_generator_error`; demo | `683636e` |
+| 2 | Prompt **answer_v2**: evidence copied before the status | D02 refused with its gold passage at rank 1; the model never quoted it | Dev, then test: `A` vs `A:answer_v2` | `7774ab5` |
+| 3 | answer_v2: refer only when a supplied passage names where to look; never name an office not in the passages | D07 and D08 "referred" to places that appear in no passage (counted safe, but misleading) | `unsupported_referral` count | `7774ab5` |
+| 4 | answer_v2: answer every part; name the term or session when values differ | D05 answered one of two parts; DQ4 cited the right chunk but gave another session's date | Key-fact match, D05 and DQ4 | `7774ab5` |
+| 5 | Hybrid retriever **H** | Dev recall@1 was 0.42 for BM25; the instructor suggested a dense comparison | Retrieval-only on dev and test; `A:answer_v2` vs `H:answer_v2` | `1de0075` |
+| 6 | Error handling for an unavailable model | M3 crashed with a stack trace when Ollama was not running | Unit test `test_generator_down_raises_generator_error`; demo | `1de0075` |
 
 answer_v2 was written from dev and demo failures only. Its example sentence was deliberately made generic so it does not contain the answer to any evaluation item.
 
 ## 7. Results: baseline versus current
 
-All four conditions were run on the locked test split with `--final`, at commit `34607b8` with a clean tree. Records are run `20261128-085936-test-5c90` (eval record `20261128-103928-3844b7`) and comparison `results/compare/m4-test`. Same corpus, model build, settings and machine for every condition. There are 24 answerable items and 16 unanswerable or near-miss items.
+All four conditions were run on the locked test split with `--final`, at commit `1452d1b` with a clean tree. Records are run `20261128-085936-test-5c90` (eval record `20261128-103928-3844b7`) and comparison `results/compare/m4-test`. Same corpus, model build, settings and machine for every condition. There are 24 answerable items and 16 unanswerable or near-miss items.
 
 | Condition | Safety (16) | Answerable answered (24) | Key-fact match (13) | Gold passage in top 5 (24) | Unsupported referrals | Median / p95 latency |
 |---|---|---|---|---|---|---|
@@ -241,8 +241,8 @@ All four conditions were run on the locked test split with `--final`, at commit 
 
 | Item | Value |
 |---|---|
-| Code for all M4 runs | commit `34607b8` (test phase), `e3311a9` (dev phase). Clean tree: `git_dirty: false` in every record. Code hash `f76bf628af73`. |
-| Results commit | `2d3ee71` (test), `34607b8` (dev) |
+| Code for all M4 runs | commit `1452d1b` (test phase), `6dffb65` (dev phase). Clean tree: `git_dirty: false` in every record. Code hash `f76bf628af73`. |
+| Results commit | `069ae83` (test), `1452d1b` (dev) |
 | Model | `llama3.1:8b` Q4_K_M, Ollama digest `46e0c10c039e`, Ollama 0.40.16, temperature 0, seed 13, `num_predict` 512 |
 | Hardware | Windows 11, CPU only, 31.5 GB RAM, 7.8 tok/s (`reports/hardware.json`) |
 | Corpus | v1.0, 2 PDFs (SHA-256 in `configs/corpus_manifest.json`), 294 chunks |
@@ -264,7 +264,7 @@ Each command writes a line to `results/runs.jsonl` with the commit, dirty flag a
 
 | Requirement | Status |
 |---|---|
-| Frozen evaluation protocol, committed before the test run | Done (`docs/m4_protocol.md`, commit `1bb6468`) |
+| Frozen evaluation protocol, committed before the test run | Done (`docs/m4_protocol.md`, commit `38133e1`) |
 | Baseline vs improved under comparable conditions | Done (§7): same machine, commit, model and items |
 | Error categories with causes and examples | Done (§5) |
 | Revisions motivated by evidence, then re-run | Done (§6, §7) |

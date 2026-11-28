@@ -65,7 +65,7 @@ While building the key-fact proxy, the numbers and dates it extracted from the *
 
 ## Dev decision (applied 2026-11-28, before the test run)
 
-Dev run `20261128-082738-dev-a925` (eval record `20261128-085259-463dfb`, commit `e3311a9`, clean tree), comparison `results/compare/m4-dev`:
+Dev run `20261128-082738-dev-a925` (eval record `20261128-085259-463dfb`, commit `6dffb65`, clean tree), comparison `results/compare/m4-dev`:
 
 | | A (baseline) | A:answer_v2 | H:answer_v2 |
 |---|---|---|---|
