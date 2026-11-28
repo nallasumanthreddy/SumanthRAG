@@ -30,7 +30,7 @@ def main():
             "citation": num(row.get("citation_accuracy_0_1")), "asserts_detail": {"Y": True, "N": False}.get(yn)}
     result = {}
     for cond, manual in by_cond.items():
-        resp = {json.loads(l)["item_id"]: json.loads(l) for l in open(d / f"outputs_{cond}.jsonl", encoding="utf-8")}
+        resp = {json.loads(l)["item_id"]: json.loads(l) for l in open(d / f"outputs_{cond.replace(':', '__')}.jsonl", encoding="utf-8")}
         m = evaluate(items, resp, manual=manual)   # safety re-labelled with the human asserts_detail judgments
         def mean(key, pred=lambda i: True):
             v = [manual[i["id"]][key] for i in items if pred(i) and manual.get(i["id"], {}).get(key) is not None]

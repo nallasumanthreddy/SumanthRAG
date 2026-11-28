@@ -4,6 +4,7 @@
   A = BM25 baseline (Milestone 2)                     -- runs everywhere
   B = dense bge-small-en-v1.5, exact cosine (numpy)   -- needs `pip install -r requirements-dense.txt`
       294 chunks need no FAISS: exact search takes < 1 ms (departure from the M2 plan, recorded).
+  H = hybrid: reciprocal-rank fusion of A and B (Milestone 4)
 Every retriever returns hits with `score` (native scale) and `score_norm` (0-1, used by gate 1).
 """
 import hashlib
@@ -68,13 +69,39 @@ class DenseCondition:
                 "sentence_transformers": sentence_transformers.__version__, "index_cache": self.cache}
 
 
+class HybridCondition:
+    """H = reciprocal-rank fusion of A and B (Milestone 4). RRF score = sum 1/(rrf_k + rank) over both lists,
+    so neither retriever's score scale matters. score_norm = fused score / best fused score."""
+    name = "H"
+    def __init__(self, chunks, model_name, query_instruction, rrf_k=60):
+        self.chunks = chunks; self.rrf_k = rrf_k
+        self.a = BM25Condition(chunks); self.b = DenseCondition(chunks, model_name, query_instruction)
+        self.by_id = {c["chunk_id"]: c for c in chunks}
+    def search(self, query, k=5, doc_filter=None):
+        n = len(self.chunks); fused = {}
+        for hits in (self.a.search(query, n, doc_filter), self.b.search(query, n, doc_filter)):
+            for h in hits:
+                if h["score"] != float("-inf"):
+                    fused[h["chunk_id"]] = fused.get(h["chunk_id"], 0.0) + 1.0 / (self.rrf_k + h["rank"])
+        if doc_filter:
+            fused = {c: s for c, s in fused.items() if self.by_id[c]["doc_id"] == doc_filter}
+        order = sorted(fused, key=lambda c: (-fused[c], c))[:k]
+        top = fused[order[0]] if order else 1.0
+        return [dict(chunk_view(self.by_id[c]), rank=r + 1, score=round(fused[c], 5),
+                     score_norm=round(fused[c] / top, 4)) for r, c in enumerate(order)]
+    def describe(self):
+        return {"condition": "H", "retriever": "rrf(bm25, dense)", "rrf_k": self.rrf_k,
+                "bm25": self.a.describe()["params"], "dense": self.b.describe()}
+
+
 def get_retriever(condition, chunks=None):
     chunks = chunks if chunks is not None else read_jsonl("data/processed/chunks.jsonl")
     if condition == "0":
         return NoRetrieval()
     if condition == "A":
         return BM25Condition(chunks)
-    if condition == "B":
+    if condition in ("B", "H"):
         d = load_json("configs/generation.json")["dense"]
-        return DenseCondition(chunks, d["model"], d["query_instruction"])
-    raise ValueError(f"unknown condition {condition!r} (use 0, A or B)")
+        cls = DenseCondition if condition == "B" else HybridCondition
+        return cls(chunks, d["model"], d["query_instruction"])
+    raise ValueError(f"unknown condition {condition!r} (use 0, A, B or H)")

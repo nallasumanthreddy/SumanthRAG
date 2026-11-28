@@ -7,6 +7,7 @@ Every question is appended to results/queries.jsonl with all version information
 """
 import argparse, json, textwrap
 from .pipeline import Pipeline
+from .generator import GeneratorError
 from .common import ROOT, code_revision
 
 def log_query(resp, versions):
@@ -31,12 +32,24 @@ def show(r):
     print(f"! {r['advisory']}")
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("question"); ap.add_argument("--condition", default="A")
+    ap = argparse.ArgumentParser(); ap.add_argument("question")
+    ap.add_argument("--condition", default="A", help="0, A, B or H, optionally :<prompt>, e.g. A:answer_v2")
     ap.add_argument("--doc", choices=["GC2627", "SH2026"]); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    p = Pipeline(a.condition); v = p.versions()
+    try:
+        p = Pipeline(a.condition); v = p.versions()
+    except ModuleNotFoundError as e:
+        raise SystemExit(f"ERROR: condition {a.condition} needs an optional package ({e.name}). Run: pip install -r requirements-dense.txt")
+    except ValueError as e:
+        raise SystemExit(f"ERROR: {e}")
     if v["generator"].get("error"):
-        raise SystemExit(v["generator"]["error"] + "  -> start Ollama and run: ollama pull " + v["generator"]["model"])
-    r = p.answer(a.question, a.doc); log_query(r, v)
+        raise SystemExit("ERROR: " + v["generator"]["error"] + "  -> start Ollama and run: ollama pull " + v["generator"]["model"])
+    try:
+        r = p.answer(a.question, a.doc)
+    except ValueError as e:
+        raise SystemExit(f"ERROR: {e}")
+    except GeneratorError as e:
+        raise SystemExit(f"ERROR: the language model did not respond. {e}")
+    log_query(r, v)
     print(json.dumps(r, indent=1, ensure_ascii=False) if a.json else "", end="")
     if not a.json: show(r)

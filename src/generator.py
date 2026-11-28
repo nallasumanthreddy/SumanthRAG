@@ -9,10 +9,24 @@ from .common import ROOT, sha256_text
 
 SCHEMA = {"type": "object", "properties": {"status": {"type": "string", "enum": ["answer", "refer", "insufficient"]},
                                            "answer": {"type": "string"}}, "required": ["status", "answer"]}
+# answer_v2 (Milestone 4) asks the model to copy its evidence before deciding; "evidence" comes first so it is generated first.
+SCHEMA_EVIDENCE = {"type": "object", "properties": {"evidence": {"type": "string"}, **SCHEMA["properties"]},
+                   "required": ["evidence", "status", "answer"]}
+
+
+def schema_for(prompt_text):
+    return SCHEMA_EVIDENCE if '"evidence"' in prompt_text else SCHEMA
+
+
+class GeneratorError(RuntimeError):
+    """The model server could not produce a reply (not running, model missing, timeout)."""
 
 
 def load_prompt(version):
-    text = (ROOT / f"prompts/{version}.txt").read_text(encoding="utf-8")
+    path = ROOT / f"prompts/{version}.txt"
+    if not path.exists():
+        raise ValueError(f"unknown prompt version {version!r} (no file prompts/{version}.txt)")
+    text = path.read_text(encoding="utf-8")
     return text, sha256_text(text)[:12]
 
 
@@ -34,7 +48,10 @@ def parse_reply(raw):
         status = str(obj.get("status", "")).strip().lower()
         if status not in ("answer", "refer", "insufficient"):
             return {"status": "answer", "answer": str(obj.get("answer", raw)), "parse_ok": False}
-        return {"status": status, "answer": str(obj.get("answer", "")).strip(), "parse_ok": True}
+        out = {"status": status, "answer": str(obj.get("answer", "")).strip(), "parse_ok": True}
+        if "evidence" in obj:
+            out["evidence"] = str(obj["evidence"]).strip()
+        return out
     except (ValueError, json.JSONDecodeError):
         up = raw.strip().upper()
         status = "insufficient" if up.startswith("INSUFFICIENT") else "answer"
@@ -71,10 +88,15 @@ class OllamaGenerator:
         return self._info
 
     def generate(self, system, user):
-        body = {"model": self.model, "stream": False, "format": SCHEMA, "options": self.options,
+        body = {"model": self.model, "stream": False, "format": schema_for(system), "options": self.options,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         t = time.time()
-        r = self._post("/api/chat", body)
+        try:
+            r = self._post("/api/chat", body)
+        except urllib.error.HTTPError as e:
+            raise GeneratorError(f"Ollama returned HTTP {e.code} for model {self.model}: {e.read()[:200]!r}") from e
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise GeneratorError(f"Ollama at {self.host} did not answer ({e}). Is it running? Try: ollama serve") from e
         raw = r["message"]["content"]
         return {"raw": raw, "latency_ms": round((time.time() - t) * 1000),
                 "eval_count": r.get("eval_count"), "prompt_eval_count": r.get("prompt_eval_count"),

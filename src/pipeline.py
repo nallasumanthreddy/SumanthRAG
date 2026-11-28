@@ -18,22 +18,25 @@ ADVISORY = "Advisory only. Verify against the official ATU document before actin
 
 
 class Pipeline:
-    def __init__(self, condition="A", generator=None, cfg=None):
+    def __init__(self, condition="A", generator=None, cfg=None, top_k=None):
+        """condition = retriever letter (0, A, B, H), optionally ':<prompt version>', e.g. 'A:answer_v2'.
+        Without a prompt the configured default is used, so 'A' is exactly the Milestone 3 baseline."""
         self.cfg = cfg or load_json("configs/generation.json")
         self.condition = condition
+        self.retriever_id, _, prompt_override = condition.partition(":")
         self.chunks = read_jsonl("data/processed/chunks.jsonl")
         self.by_id = {c["chunk_id"]: c for c in self.chunks}
-        self.retriever = get_retriever(condition, self.chunks)
+        self.retriever = get_retriever(self.retriever_id, self.chunks)
         self.gen = generator or OllamaGenerator(self.cfg)
-        pv = self.cfg["prompts"]["closed_book" if condition == "0" else "grounded"]
+        pv = prompt_override or self.cfg["prompts"]["closed_book" if self.retriever_id == "0" else "grounded"]
         self.prompt_version = pv
         self.system_prompt, self.prompt_sha = load_prompt(pv)
-        self.tau = self.cfg["gates"]["gate1_retrieval_tau"].get(condition, 0.0)
-        self.k = self.cfg["retrieval"]["top_k"]
+        self.tau = self.cfg["gates"]["gate1_retrieval_tau"].get(self.retriever_id, 0.0)
+        self.k = top_k or self.cfg["retrieval"]["top_k"]
 
     def versions(self):
         """Everything needed to reproduce a response: data, code, config, prompt, retriever, model build."""
-        return {"condition": self.condition, "generation_config_id": self.cfg["config_id"],
+        return {"condition": self.condition, "top_k": self.k, "generation_config_id": self.cfg["config_id"],
                 "generation_config_hash": config_hash(self.cfg),
                 "pipeline_config_hash": config_hash(load_json("configs/pipeline.json")),
                 "chunks_sha256": sha256_file(ROOT / "data/processed/chunks.jsonl")[:16],
@@ -47,7 +50,7 @@ class Pipeline:
             raise ValueError("question must be 1-500 characters")
         hits = self.retriever.search(question, self.k, doc_filter)
         top_norm = hits[0]["score_norm"] if hits else None
-        gate1_pass = self.condition == "0" or (top_norm is not None and top_norm >= self.tau)
+        gate1_pass = self.retriever_id == "0" or (top_norm is not None and top_norm >= self.tau)
         resp = {"question": question, "condition": self.condition, "doc_filter": doc_filter,
                 "retrieved": [{k: h[k] for k in ("rank", "chunk_id", "score", "score_norm", "doc_id", "heading", "pages")} for h in hits],
                 "gate1": {"top_score_norm": top_norm, "tau": self.tau, "passed": gate1_pass}}
@@ -56,10 +59,10 @@ class Pipeline:
                         answer="I could not find this in the ATU policy documents I have access to.",
                         citations=[], generation=None, support=None)
         else:
-            g = self.gen.generate(self.system_prompt, build_user_message(question, hits))
+            g = self.gen.generate(self.system_prompt, build_user_message(question, hits))   # may raise GeneratorError
             parsed = parse_reply(g["raw"])
             status = parsed["status"]
-            resp["generation"] = {**g, "parse_ok": parsed["parse_ok"]}
+            resp["generation"] = {**g, "parse_ok": parsed["parse_ok"], "evidence": parsed.get("evidence")}
             supplied = {h["chunk_id"]: h["body"] for h in hits}
             cited = list(dict.fromkeys(CITE.findall(parsed["answer"])))
             resp["citations"] = [{"chunk_id": c, "supplied": c in supplied, "doc": self.by_id[c]["doc_title"] if c in self.by_id else None,

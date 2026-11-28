@@ -3,10 +3,11 @@
   python -m src.run_eval --split demo --conditions A,0        # the 6 Milestone 2 demonstration queries
   python -m src.run_eval --split dev  --conditions A,0        # the 10 dev (pilot) questions
   python -m src.run_eval --split test --conditions A,B --final   # Milestone 4 only; needs eval/LOCK.json
+  python -m src.run_eval --split dev --conditions A,A:answer_v2   # condition = retriever[:prompt version]
 
 Writes results/eval/<run_id>/:
   run_config.json        versions of data, code, config, prompt, retriever and model build per condition
-  outputs_<cond>.jsonl   the full response for every question (answer, citations, passages, scores, timing)
+  outputs_<cond>.jsonl   (':' in a condition becomes '__') the full response for every question (answer, citations, passages, scores, timing)
   metrics_auto.json      retrieval, abstention/referral, citation, latency metrics (no human judgment)
   scoring_sheet.csv      BLIND manual-scoring sheet (condition hidden, rows shuffled)
   scoring_key.csv        blind id -> condition (do not open until scoring is done)
@@ -17,7 +18,23 @@ import argparse, csv, json, random, sys, time, uuid
 from .common import ROOT, read_jsonl, log_run, sha256_file
 from .metrics import evaluate
 from .pipeline import Pipeline
+from .generator import GeneratorError
 from .eval_validate import validate
+
+def cond_file(cond):
+    return cond.replace(":", "__")
+
+
+def answer_with_retry(pipe, question, tries=3, wait_s=20):
+    """A long CPU run can hit a model timeout or an Ollama restart; retry before giving up on the run."""
+    for t in range(1, tries + 1):
+        try:
+            return pipe.answer(question)
+        except GeneratorError as e:
+            if t == tries:
+                raise
+            print(f"   generator error ({e}); retry {t}/{tries - 1} in {wait_s}s", flush=True); time.sleep(wait_s)
+
 
 SPLIT_FILES = {"demo": "eval/demo_queries.jsonl", "dev": "eval/questions_dev.jsonl", "test": "eval/questions_test.jsonl"}
 
@@ -44,6 +61,7 @@ def main():
     ap.add_argument("--conditions", default="A,0")
     ap.add_argument("--final", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--top-k", type=int, default=None, help="override retrieval.top_k (sensitivity runs)")
     a = ap.parse_args()
     items = load_items(a.split, a.final)
     run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-{a.split}-{uuid.uuid4().hex[:4]}"
@@ -53,17 +71,21 @@ def main():
                "items_sha256": sha256_file(ROOT / SPLIT_FILES[a.split]), "n_items": len(items), "conditions": {}}
     all_metrics, sheet = {}, []
     for cond in conds:
-        pipe = Pipeline(cond)
+        pipe = Pipeline(cond, top_k=a.top_k)
         info = pipe.versions(); run_cfg["conditions"][cond] = info
         if info["generator"].get("error"):
             sys.exit(f"Generator unavailable: {info['generator']['error']}. Start Ollama (ollama serve) and pull the model.")
         responses = {}
-        with open(out_dir / f"outputs_{cond}.jsonl", "w", encoding="utf-8") as f:
+        with open(out_dir / f"outputs_{cond_file(cond)}.jsonl", "w", encoding="utf-8") as f:
             for n, it in enumerate(items, 1):
-                r = pipe.answer(it["question"])
+                try:
+                    r = answer_with_retry(pipe, it["question"])
+                except GeneratorError as e:
+                    sys.exit(f"Stopped at {it['id']}: {e}. Partial outputs kept in {out_dir}.")
                 r["item_id"] = it["id"]; r["item_type"] = it["type"]; responses[it["id"]] = r
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-                print(f"[{cond}] {n}/{len(items)} {it['id']} -> {r['outcome']:9s} {r['latency_ms']/1000:.1f}s")
+                f.flush()
+                print(f"[{cond}] {n}/{len(items)} {it['id']} -> {r['outcome']:9s} {r['latency_ms']/1000:.1f}s", flush=True)
         all_metrics[cond] = evaluate(items, responses)
         for it in items:
             r = responses[it["id"]]
@@ -93,11 +115,11 @@ def main():
     for k in keys:
         lines.append(f"| {k} | " + " | ".join(json.dumps(all_metrics[c].get(k, "")) for c in conds) + " |")
     lines += ["", "| item | type | " + " | ".join(f"{c} outcome" for c in conds) + " |", "|---|---|" + "---|" * len(conds)]
-    outs = {c: {json.loads(l)["item_id"]: json.loads(l) for l in open(out_dir / f"outputs_{c}.jsonl", encoding="utf-8")} for c in conds}
+    outs = {c: {json.loads(l)["item_id"]: json.loads(l) for l in open(out_dir / f"outputs_{cond_file(c)}.jsonl", encoding="utf-8")} for c in conds}
     for it in items:
         lines.append(f"| {it['id']} | {it['type']} | " + " | ".join(outs[c][it["id"]]["outcome"] for c in conds) + " |")
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
-    log_run("eval_run", {"eval_run_id": run_id, "split": a.split, "tag": a.tag, "conditions": conds,
+    log_run("eval_run", {"eval_run_id": run_id, "split": a.split, "tag": a.tag, "conditions": conds, "top_k": a.top_k,
                          "items_sha256": run_cfg["items_sha256"], "results_dir": f"results/eval/{run_id}",
                          "models": {c: run_cfg["conditions"][c]["generator"] for c in conds},
                          "prompts": {c: run_cfg["conditions"][c]["prompt_sha"] for c in conds}, "metrics": all_metrics})

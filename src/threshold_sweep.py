@@ -28,7 +28,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("run_dir"); ap.add_argument("--condition", default="A")
     a = ap.parse_args(); d = ROOT / a.run_dir
     cfg = json.load(open(d / "run_config.json", encoding="utf-8")); items = read_jsonl(cfg["items_file"])
-    resp = {json.loads(l)["item_id"]: json.loads(l) for l in open(d / f"outputs_{a.condition}.jsonl", encoding="utf-8")}
+    resp = {json.loads(l)["item_id"]: json.loads(l) for l in open(d / f"outputs_{a.condition.replace(':', '__')}.jsonl", encoding="utf-8")}
     grid = [round(x * 0.01, 2) for x in range(0, 81)]
     curve = [{"tau": t, "false_answer_rate": rates(items, resp, t)[0], "false_refusal_rate": rates(items, resp, t)[1]} for t in grid]
     chosen = pick(items, resp, grid)
