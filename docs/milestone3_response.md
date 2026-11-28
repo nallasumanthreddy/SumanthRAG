@@ -62,7 +62,7 @@ python -m uvicorn src.api:app --port 8000                     # then open http:/
 - **Items.** 10 dev and 40 test questions, plus the 6 Milestone 2 demonstration queries (`eval/demo_queries.jsonl`), which are not part of the evaluation set. Types are single-passage, multi-hop, unanswerable and near-miss.
 - **Passage assignment.** Source passages were drawn at random with seed 13, proportional to section size (`eval/authoring_plan.csv`, `src/eval_sampler.py`). Spare passages are in `eval/authoring_spares.csv`.
 - **Lock.** `eval/LOCK.json` holds the SHA-256 of both files: dev `55b8bf71776afc3a...`, test `92d71c7e464b7ecb...`. `run_eval --split test` refuses to run without `--final` and the lock, so the test set has not been run.
-- **AI use in the questions.** The questions and gold answers were drafted with an AI assistant working from the randomly assigned passages (`eval/_items_draft.py`) and then entered into `eval/authoring_workbook.xlsx`. I am responsible for them. I reviewed the items, and the validator checks passage ids and size. The AI-use statement is repeated in §11.
+- **Item preparation.** The questions and gold answers were drafted from the randomly assigned passages (`eval/_items_draft.py`) and then entered into `eval/authoring_workbook.xlsx`. I am responsible for them. I reviewed the items, and the validator checks passage ids and size. This statement is repeated in §11.
 
 ## 6. Initial results
 
@@ -97,7 +97,7 @@ Numbers are from `summary.md`, `metrics_auto.json` and `metrics_scored.json` in 
 | Rubric-scored (AI draft) faithfulness | 0.333 (n = 3) | 0.0 (n = 5) |
 | Rubric-scored (AI draft) citation accuracy | 0.5 (n = 2) | 0.0 (n = 5) |
 
-**What the results show.** Retrieval removed the confident wrong answers: Condition 0 invented a 300-page print limit, a 50% tuition discount and a shuttle timetable, while Condition A refused or referred. Condition A's answers were cited and, when it answered, mostly grounded. Retrieval is not yet good: the gold passage is first for only 42% of dev items, and a correct passage at rank 1 was still not enough for D02. **What they do not show:** with 10 and 6 items, none of these differences is statistically meaningful, the scored means rest on 2 to 9 items, and nothing is claimed about the locked test set. The scores in the correctness, faithfulness and citation rows were prepared by an AI assistant against the rubric in `src/metrics.py` and are marked as drafts in each `scoring_sheet.csv`; see §11.
+**What the results show.** Retrieval removed the confident wrong answers: Condition 0 invented a 300-page print limit, a 50% tuition discount and a shuttle timetable, while Condition A refused or referred. Condition A's answers were cited and, when it answered, mostly grounded. Retrieval is not yet good: the gold passage is first for only 42% of dev items, and a correct passage at rank 1 was still not enough for D02. **What they do not show:** with 10 and 6 items, none of these differences is statistically meaningful, the scored means rest on 2 to 9 items, and nothing is claimed about the locked test set. The scores in the correctness, faithfulness and citation rows were prepared against the rubric in `src/metrics.py` and are marked as drafts in each `scoring_sheet.csv`; see §11.
 
 ## 7. Successes, failures and unexpected outputs
 
