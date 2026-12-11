@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # One-command setup for macOS and Linux. Run from this folder:   bash setup.sh
 # Options:  --model llama3.2:3b   smaller model for 8 GB machines
-#           --dense               also install Condition B (dense retrieval) dependencies
+#           --no-dense            skip the dense-retrieval packages (then use --condition A:answer_v2;
+#                                 the default final system H:answer_v2 needs them)
 #           --skip-model          do not install/start Ollama or pull the model (tests + corpus only)
 #           --no-smoke            skip the final end-to-end question
 # Anything missing (uv, Python, Ollama, the model, the corpus PDFs) is downloaded automatically.
 # Safe to re-run: finished steps are detected and skipped.
 set -euo pipefail
 cd "$(dirname "$0")"
-MODEL="llama3.1:8b"; DENSE=0; SKIP_MODEL=0; SMOKE=1
+MODEL="llama3.1:8b"; DENSE=1; SKIP_MODEL=0; SMOKE=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --model) MODEL="$2"; shift ;;
     --dense) DENSE=1 ;;
+    --no-dense) DENSE=0 ;;
     --skip-model) SKIP_MODEL=1 ;;
     --no-smoke) SMOKE=0 ;;
     *) echo "unknown option: $1"; exit 2 ;;
@@ -69,7 +71,8 @@ uv run python -m pytest -q tests
 
 if [ "$SKIP_MODEL" = 0 ] && [ "$SMOKE" = 1 ]; then
   step "7. Smoke test: one real question (the first answer can take a minute while the model loads)"
-  uv run python -m src.ask "How many graduate credit hours can I transfer in from another university?"
+  if [ "$DENSE" = 1 ]; then COND=(); else COND=(--condition A:answer_v2); fi
+  uv run python -m src.ask "How many graduate credit hours can I transfer in from another university?" ${COND[@]+"${COND[@]}"}
 fi
 
 printf '\n\033[32mSetup complete.\033[0m\n'

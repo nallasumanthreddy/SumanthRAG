@@ -1,12 +1,13 @@
 # One-command setup for Windows 10/11 (PowerShell 5.1+). Run from this folder:
 #   powershell -ExecutionPolicy Bypass -File setup.ps1
 # Options:  -Model llama3.2:3b   smaller model for 8 GB machines
-#           -Dense               also install Condition B (dense retrieval) dependencies
+#           -NoDense             skip the dense-retrieval packages (then use --condition A:answer_v2;
+#                                the default final system H:answer_v2 needs them)
 #           -SkipModel           do not install/start Ollama or pull the model (tests + corpus only)
 #           -NoSmoke             skip the final end-to-end question
 # Anything missing (uv, Python, Ollama, the model, the corpus PDFs) is downloaded automatically.
 # Safe to re-run: finished steps are detected and skipped.
-param([string]$Model = "llama3.1:8b", [switch]$Dense, [switch]$SkipModel, [switch]$NoSmoke)
+param([string]$Model = "llama3.1:8b", [switch]$NoDense, [switch]$Dense, [switch]$SkipModel, [switch]$NoSmoke)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
@@ -36,7 +37,7 @@ if (-not (Have uv)) { throw "uv installation failed. Install it from https://doc
 uv --version
 
 Step "2. Python 3.12 + dependencies (uv downloads Python itself if needed)"
-$extra = @(); if ($Dense) { $extra = @("--extra", "dense") }
+$extra = @(); if (-not $NoDense) { $extra = @("--extra", "dense") }   # -Dense kept for old instructions; dense is now the default
 Run uv (@("sync", "--frozen") + $extra)
 
 if (-not $SkipModel) {
@@ -79,7 +80,8 @@ Run uv @("run", "python", "-m", "pytest", "-q", "tests")
 
 if (-not $SkipModel -and -not $NoSmoke) {
   Step "7. Smoke test: one real question (the first answer can take a minute while the model loads)"
-  Run uv @("run", "python", "-m", "src.ask", "How many graduate credit hours can I transfer in from another university?")
+  $cond = @(); if ($NoDense) { $cond = @("--condition", "A:answer_v2") }
+  Run uv (@("run", "python", "-m", "src.ask", "How many graduate credit hours can I transfer in from another university?") + $cond)
 }
 
 Write-Host "`nSetup complete." -ForegroundColor Green

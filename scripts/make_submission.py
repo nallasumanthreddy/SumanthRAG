@@ -1,11 +1,11 @@
-"""Package the repository for submission: dist/policy-rag-m3.zip (+ dist/policy-rag.bundle with full git history).
+"""Package the repository for submission: dist/policy-rag-m5.zip (+ dist/policy-rag.bundle with full git history).
 Excludes the raw ATU PDFs (not redistributed - scripts/fetch_corpus.py rebuilds them), virtualenvs, caches, model indexes."""
 import subprocess, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".venv", "venv", "__pycache__", ".pytest_cache", "indexes", "dist", ".git"}
 dist = ROOT / "dist"; dist.mkdir(exist_ok=True)
-out = dist / "policy-rag-m3.zip"; n = 0
+out = dist / "policy-rag-m5.zip"; n = 0
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted(ROOT.rglob("*")):
         rel = p.relative_to(ROOT)
