@@ -12,6 +12,8 @@
     "timeout_s": 600
   },
   "prompts": {"grounded": "answer_v1", "closed_book": "closedbook_v1"},
+  "guards": {"contact_details": true, "malformed_reply": true},
+  "guards_note": "Milestone 5 post-generation guards (src/guards.py). All Milestone 4 runs were made before this key existed, i.e. with both guards off; their effect on those runs is replayed exactly by src/guard_replay.py.",
   "gates": {
     "gate1_retrieval_tau": {"A": 0.0, "B": 0.0},
     "gate1_note": "tau = 0 disables gate 1 for the M3 baseline. Every question reaches the generator, so a threshold can be studied afterwards by exact simulation (src/threshold_sweep.py) instead of being guessed from 10 dev items.",

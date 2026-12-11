@@ -13,6 +13,7 @@ from .common import load_json, read_jsonl, sha256_file, ROOT, config_hash, code_
 from .retrievers import get_retriever
 from .generator import OllamaGenerator, load_prompt, build_user_message, parse_reply
 from .support_check import check_answer, CITE
+from .guards import apply_guards
 
 ADVISORY = "Advisory only. Verify against the official ATU document before acting."
 
@@ -33,6 +34,8 @@ class Pipeline:
         self.system_prompt, self.prompt_sha = load_prompt(pv)
         self.tau = self.cfg["gates"]["gate1_retrieval_tau"].get(self.retriever_id, 0.0)
         self.k = top_k or self.cfg["retrieval"]["top_k"]
+        # Milestone 5 post-generation guards; absent from a config = off, so older configs behave as recorded.
+        self.guards = self.cfg.get("guards", {"contact_details": False, "malformed_reply": False})
 
     def versions(self):
         """Everything needed to reproduce a response: data, code, config, prompt, retriever, model build."""
@@ -40,7 +43,7 @@ class Pipeline:
                 "generation_config_hash": config_hash(self.cfg),
                 "pipeline_config_hash": config_hash(load_json("configs/pipeline.json")),
                 "chunks_sha256": sha256_file(ROOT / "data/processed/chunks.jsonl")[:16],
-                "prompt_version": self.prompt_version, "prompt_sha": self.prompt_sha,
+                "prompt_version": self.prompt_version, "prompt_sha": self.prompt_sha, "guards": self.guards,
                 "retriever": self.retriever.describe(), "generator": self.gen.info(), **code_revision()}
 
     def answer(self, question, doc_filter=None):
@@ -57,13 +60,16 @@ class Pipeline:
         if not gate1_pass:
             resp.update(status="insufficient", outcome="refused", refused_by="gate1",
                         answer="I could not find this in the ATU policy documents I have access to.",
-                        citations=[], generation=None, support=None)
+                        citations=[], generation=None, support=None, guard=None)
         else:
             g = self.gen.generate(self.system_prompt, build_user_message(question, hits))   # may raise GeneratorError
             parsed = parse_reply(g["raw"])
-            status = parsed["status"]
-            resp["generation"] = {**g, "parse_ok": parsed["parse_ok"], "evidence": parsed.get("evidence")}
             supplied = {h["chunk_id"]: h["body"] for h in hits}
+            text, status, guard = apply_guards(parsed["answer"], parsed["status"], parsed["parse_ok"],
+                                               list(supplied.values()), self.guards)
+            parsed["answer"] = text
+            resp["guard"] = guard
+            resp["generation"] = {**g, "parse_ok": parsed["parse_ok"], "evidence": parsed.get("evidence")}
             cited = list(dict.fromkeys(CITE.findall(parsed["answer"])))
             resp["citations"] = [{"chunk_id": c, "supplied": c in supplied, "doc": self.by_id[c]["doc_title"] if c in self.by_id else None,
                                   "section": " > ".join(self.by_id[c]["heading_path"]) if c in self.by_id else None,
@@ -72,7 +78,8 @@ class Pipeline:
             resp["support"] = check_answer(parsed["answer"], supplied) if (status != "insufficient" and hits) else None
             resp.update(status=status, answer=parsed["answer"],
                         outcome={"answer": "answered", "refer": "referred", "insufficient": "refused"}[status],
-                        refused_by="gate2" if status == "insufficient" else None)
+                        refused_by=(guard["guard"] if guard and guard["action"] == "blocked" else "gate2")
+                        if status == "insufficient" else None)
         resp["abstained"] = resp["outcome"] != "answered"
         resp["passages"] = [{"chunk_id": h["chunk_id"], "doc_title": h["doc_title"], "heading": h["heading"],
                              "pages": h["pages"], "score": h["score"], "body": h["body"]} for h in hits]
