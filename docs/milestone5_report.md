@@ -8,8 +8,8 @@
 | Title | PolicyRAG: a grounded, abstention-aware assistant for ATU graduate policy |
 | GitHub repository | https://github.com/nallasumanthreddy/SumanthRAG |
 | Final system | `H:answer_v2` + post-generation guards (BM25 + dense hybrid retrieval, evidence-first prompt, Llama 3.1 8B on Ollama, local) |
-| Recorded presentation | *[add link]* |
-| Backup demo recording | *[add link]* (Milestone 4 demo video, `PolicyRAG_M4_demo.mp4`) |
+| Recorded presentation | `PolicyRAG_M5_video.mp4`, submitted with this report (slides and live demo, captioned) |
+| Backup demo evidence | The live-demo part of `PolicyRAG_M5_video.mp4`, the Milestone 4 demo video (`PolicyRAG_M4_demo.mp4`), and the saved outputs in `results/` |
 
 This report is organised around the **decisions** that shaped the system and the **evidence** behind each one, not around the order in which the work was done. Every number comes from a file in `results/` or `reports/`; the file is named next to it.
 
@@ -365,18 +365,18 @@ I used Claude Code as a review and editing assistant. All design decisions, eval
 
 **Where AI was used**
 
-**Code:** Reviewed and optimised code I had written (pipeline, evaluation and statistics tools, M4 retriever and prompt, M5 guards and replay script). All changes were verified with 38 unit tests, the locked dev and test sets (eval/LOCK.json), and live runs. Each run records a code hash linking results to the exact code.
-**Documents:** Reviewed and tightened my drafts of the reports, README, data card, model card, source record, demo plan and slides. I checked all numbers against the files in results/ and reports/.
-**Repository merge:** Helped merge the development bundle with the GitHub history. This changed the commit IDs (see §8), but the code hash (f76bf628af73) matches every M4 run record.
-**Video:** Editing only (merging clips, blurring sensitive screen areas, adding captions). The demo itself was recorded by me using real system outputs.
-**Fresh-clone check and architecture diagram:** Reviewed my clean-environment check (docs/clean_env_check.md) and diagram (docs/architecture_m5.svg). I read the check log and confirmed the setup finished and the test question was answered, and I checked every component and setting in the diagram against the code and configs.
+- **Code:** Reviewed and optimised code I had written (pipeline, evaluation and statistics tools, M4 retriever and prompt, M5 guards and replay script). All changes were verified with 38 unit tests, the locked dev and test sets (eval/LOCK.json), and live runs. Each run records a code hash linking results to the exact code.
+- **Documents:** Reviewed and tightened my drafts of the reports, README, data card, model card, source record, demo plan and slides. I checked all numbers against the files in results/ and reports/.
+- **Repository merge:** Helped merge the development bundle with the GitHub history. This changed the commit IDs (see §8), but the code hash (f76bf628af73) matches every M4 run record.
+- **Video:** Editing only (merging clips, cutting model waiting time, covering the taskbar, adding captions). The demo itself was recorded by me using real system outputs.
+- **Fresh-clone check and architecture diagram:** Reviewed my clean-environment check (docs/clean_env_check.md) and diagram (docs/architecture_m5.svg). I read the check log and confirmed the setup finished and the test question was answered, and I checked every component and setting in the diagram against the code and configs.
 
 **Done without AI**
 
-Writing the dev and test questions and gold answers (seed 13, proportional sampling), validated and locked before any test run.
-The design decisions in §3.
-Blind manual rubric scoring for M4.
-The post-hoc audit that found T44.
+- Writing the dev and test questions and gold answers (seed 13, proportional sampling), validated and locked before any test run.
+- The design decisions in §3.
+- Blind manual rubric scoring for M4.
+- The post-hoc audit that found T44.
 
 **Experimental results**
 
