@@ -1,7 +1,7 @@
 """Web interface: FastAPI service + a minimal page.
 
   python -m uvicorn src.api:app --port 8000      then open http://127.0.0.1:8000
-Endpoints: GET /health, POST /query {"question": str, "doc_filter": "GC2627"|"SH2026"|null, "condition": "A"|"0"|"B"}
+Endpoints: GET /health, POST /query {"question": str, "doc_filter": "GC2627"|"SH2026"|null, "condition": "H:answer_v2" (default, final system) | "A" (M3 baseline) | "0" | "B" | "<retriever>:<prompt>"}
 """
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -22,7 +22,7 @@ def pipe(cond):
 class Query(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     doc_filter: str | None = None
-    condition: str = "A"
+    condition: str = "H:answer_v2"
 
 @app.get("/")
 def index():

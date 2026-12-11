@@ -38,7 +38,7 @@
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const label = {answered:"ANSWER", referred:"NOT IN THE DOCUMENTS - WHERE TO LOOK", refused:"NO ANSWER - THE DOCUMENTS DO NOT COVER THIS"};
 fetch("/health").then(r=>r.json()).then(h=>{document.getElementById("health").textContent =
-  `model ${h.generator.model} ${h.generator.digest ? "("+h.generator.digest.slice(7,19)+")" : ""} - chunks ${h.chunks_sha256} - code ${h.code_sha} - prompt ${h.prompt}` + (h.ok ? "" : " - GENERATOR NOT REACHABLE")}).catch(()=>{});
+  `model ${h.generator.model} ${h.generator.digest ? "("+h.generator.digest.replace(/^sha256:/,"").slice(0,12)+")" : ""} - chunks ${h.chunks_sha256} - code ${h.code_sha}` + (h.ok ? "" : " - GENERATOR NOT REACHABLE")}).catch(()=>{});
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault(); const btn = document.getElementById("go"), busy = document.getElementById("busy"), out = document.getElementById("out");
   btn.disabled = true; busy.textContent = "thinking... (a local model can take 10-60 s)"; out.innerHTML = "";
@@ -49,12 +49,13 @@ document.getElementById("f").addEventListener("submit", async e => {
     if (!r.ok) throw new Error(Array.isArray(d.detail) ? d.detail.map(x => x.msg).join("; ") : (d.detail || r.statusText));
     const cites = d.citations.map(c => `<li><code>${esc(c.chunk_id)}</code> ${esc(c.doc)} - ${esc(c.section)} - p. ${esc(c.pages?.[0])}${c.supplied ? "" : " <span class='err'>(not among retrieved passages)</span>"}</li>`).join("");
     const pass = d.passages.map((p,i) => `<details><summary>[${i+1}] <code>${esc(p.chunk_id)}</code> score ${esc(p.score)} - ${esc(p.heading)}</summary><div class="p">${esc(p.body)}</div><div class="meta">${esc(p.doc_title)}, p. ${esc(p.pages[0])}</div></details>`).join("");
+    const grd = d.guard ? `<p class="adv">Guard (${esc(d.guard.guard)}): ${d.guard.action === "removed" ? "removed a contact detail that is not in the supplied passages" : "the model reply was incomplete, so no answer is shown"}.</p>` : "";
     const sup = d.support ? `<p class="meta">Support check (diagnostic only, not used to refuse): ${d.support.n_flagged}/${d.support.n_sentences} sentences flagged</p>` : "";
     out.innerHTML = `<div class="card ${esc(d.outcome)}"><span class="tag">${label[d.outcome]}</span>
       <div>${esc(d.answer)}</div>${d.generation && d.generation.evidence ? `<h3>Evidence quoted by the model</h3><div class="p">${esc(d.generation.evidence)}</div>` : ""}
       <h3>Citations</h3>${cites ? `<ul>${cites}</ul>` : "<p class='meta'>None</p>"}
       <h3>Retrieved passages</h3>${pass || "<p class='meta'>None (condition 0 uses no retrieval)</p>"}
-      <h3>Signals</h3><p class="meta">abstained: <b>${d.abstained}</b> - status: ${esc(d.status)} - top normalized retrieval score: ${esc(d.gate1.top_score_norm)} (uncalibrated; gate 1 threshold ${esc(d.gate1.tau)}) - ${(d.latency_ms/1000).toFixed(1)} s</p>${sup}
+      <h3>Signals</h3><p class="meta">abstained: <b>${d.abstained}</b> - status: ${esc(d.status)} - top normalized retrieval score: ${esc(d.gate1.top_score_norm)} (uncalibrated; gate 1 threshold ${esc(d.gate1.tau)}) - ${(d.latency_ms/1000).toFixed(1)} s</p>${grd}${sup}
       <p class="meta">condition ${esc(d.versions.condition)} - ${esc(d.versions.model)} ${esc(d.versions.digest)} - prompt ${esc(d.versions.prompt_version)} - code ${esc(d.versions.code_sha)}</p>
       <p class="adv">&#9888; ${esc(d.advisory)}</p></div>`;
   } catch (err) { out.innerHTML = `<div class="card refused"><span class="tag">ERROR</span><div>${esc(err.message)}</div><p class="meta">Nothing was answered. If the model is not running, start Ollama and try again.</p></div>`; }

@@ -1,6 +1,7 @@
 """Ask one question from the command line (the quickest live demo).
 
-  python -m src.ask "How many graduate credit hours can I transfer in?"            # condition A
+  python -m src.ask "How many graduate credit hours can I transfer in?"            # final system H:answer_v2
+  python -m src.ask "..." --condition A         # Milestone 3 baseline (BM25 + answer_v1)
   python -m src.ask "..." --condition 0         # closed-book reference (no retrieval)
   python -m src.ask "..." --doc GC2627 --json   # only the Graduate Catalog; print the full JSON
 Every question is appended to results/queries.jsonl with all version information.
@@ -26,6 +27,10 @@ def show(r):
         print("\nRETRIEVED PASSAGES")
         for h in r["retrieved"]:
             print(f"  [{h['rank']}] {h['chunk_id']} score {h['score']} (normalized {h['score_norm']})  {h['heading'][:70]}")
+    if r.get("guard"):
+        g = r["guard"]
+        details = "".join(f"  {d['kind']} {d['value']}" for d in g.get("details", []))
+        print(f"\nGUARD {g['guard']}: {g['action']}{details}")
     if r.get("support"):
         print(f"\nSUPPORT CHECK (diagnostic only): {r['support']['n_flagged']}/{r['support']['n_sentences']} sentences flagged {r['support']['flag_counts']}")
     print(f"\nABSTAINED {r['abstained']}   status={r['status']}   latency {r['latency_ms']/1000:.1f}s")
@@ -33,13 +38,13 @@ def show(r):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("question")
-    ap.add_argument("--condition", default="A", help="0, A, B or H, optionally :<prompt>, e.g. A:answer_v2")
+    ap.add_argument("--condition", default="H:answer_v2", help="0, A, B or H, optionally :<prompt>. Default H:answer_v2 is the final system; A is the M3 baseline")
     ap.add_argument("--doc", choices=["GC2627", "SH2026"]); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     try:
         p = Pipeline(a.condition); v = p.versions()
     except ModuleNotFoundError as e:
-        raise SystemExit(f"ERROR: condition {a.condition} needs an optional package ({e.name}). Run: pip install -r requirements-dense.txt")
+        raise SystemExit(f"ERROR: condition {a.condition} needs an optional package ({e.name}). Run: pip install -r requirements-dense.txt  (or use --condition A:answer_v2, which needs no extra package)")
     except ValueError as e:
         raise SystemExit(f"ERROR: {e}")
     if v["generator"].get("error"):
