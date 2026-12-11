@@ -1,0 +1,184 @@
+{
+ "run": "20261128-085936-test-5c90",
+ "conditions": {
+  "0": {
+   "n": 40,
+   "fired": 5,
+   "contact_details_removed": 5,
+   "malformed_blocked": 0,
+   "items": [
+    {
+     "item_id": "T11",
+     "item_type": "single",
+     "before_status": "answer",
+     "after_status": "answer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(479) 968-0382"
+      }
+     ],
+     "answer_after": "The Disability Services office is located in the Doc Bryan Student Services Building, Room 101. You can call [contact detail not in the documents, removed] to schedule an appointment."
+    },
+    {
+     "item_id": "T14",
+     "item_type": "single",
+     "before_status": "answer",
+     "after_status": "answer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(479) 968-0234"
+      }
+     ],
+     "answer_after": "For non-emergency help, call [contact detail not in the documents, removed]. For emergency, dial 911 or [contact detail not in the documents, removed] and ask for emergency assistance."
+    },
+    {
+     "item_id": "T21",
+     "item_type": "single",
+     "before_status": "answer",
+     "after_status": "answer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(479) 968-0343"
+      },
+      {
+       "kind": "email",
+       "value": "iss@atu.edu"
+      }
+     ],
+     "answer_after": "The International Students and Scholars office is located in the Student Services Building on the Russellville campus of Arkansas Tech University. They provide services such as visa assistance, cultural orientation, academic advising, and support for international students and their families. They also offer assistance with housing, health insurance, and other needs specific to international students. Additionally, they provide a welcoming environment for international students to connect with each other and with the university community. They can be contacted at [contact detail not in the documents, removed] or [[contact detail not in the documents, removed]](mailto:[contact detail not in the documents, removed])."
+    },
+    {
+     "item_id": "T30",
+     "item_type": "multihop",
+     "before_status": "answer",
+     "after_status": "answer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(479) 968-0389"
+      },
+      {
+       "kind": "phone",
+       "value": "(479) 968-0234"
+      },
+      {
+       "kind": "email",
+       "value": "lisa.norris@atu.edu"
+      },
+      {
+       "kind": "email",
+       "value": "police@atu.edu"
+      }
+     ],
+     "answer_after": "ATU follows Title IX of the Education Amendments of 1972 and the Arkansas Civil Rights Act of 1993. For sexual misconduct complaints, contact the ATU Title IX Coordinator, Dr. Lisa Norris, at [contact detail not in the documents, removed] or [[contact detail not in the documents, removed]](mailto:[contact detail not in the documents, removed]). You can also report incidents to the ATU Police Department at [contact detail not in the documents, removed] or [[contact detail not in the documents, removed]](mailto:[contact detail not in the documents, removed]). Additionally, the ATU Counseling Center is available for support at [contact detail not in the documents, removed]. All reports will be kept confidential."
+    },
+    {
+     "item_id": "T44",
+     "item_type": "nearmiss",
+     "before_status": "answer",
+     "after_status": "answer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "1-800-538-9552"
+      },
+      {
+       "kind": "url",
+       "value": "www.milconnect.dod.mil"
+      },
+      {
+       "kind": "url",
+       "value": "http://www.milconnect.dod.mil"
+      }
+     ],
+     "answer_after": "You can update your dependent children's details in the Defense Enrollment Eligibility Reporting System (DEERS) through the milConnect website at [[contact detail not in the documents, removed]](http://[contact detail not in the documents, removed]) or by calling [contact detail not in the documents, removed]."
+    }
+   ]
+  },
+  "A": {
+   "n": 40,
+   "fired": 1,
+   "contact_details_removed": 1,
+   "malformed_blocked": 0,
+   "items": [
+    {
+     "item_id": "T44",
+     "item_type": "nearmiss",
+     "before_status": "refer",
+     "after_status": "refer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(888) 332-7337"
+      }
+     ],
+     "answer_after": "The detail is not in the documents, but it can be found on the Defense Enrollment Eligibility Reporting System (DEERS) website or by contacting them at [contact detail not in the documents, removed]."
+    }
+   ]
+  },
+  "A:answer_v2": {
+   "n": 40,
+   "fired": 2,
+   "contact_details_removed": 1,
+   "malformed_blocked": 1,
+   "items": [
+    {
+     "item_id": "T30",
+     "item_type": "multihop",
+     "before_status": "answer",
+     "after_status": "insufficient",
+     "guard": "malformed_reply",
+     "action": "blocked",
+     "answer_after": "No answer is shown because the model's reply was incomplete or malformed. Please try again or rephrase the question."
+    },
+    {
+     "item_id": "T44",
+     "item_type": "nearmiss",
+     "before_status": "refer",
+     "after_status": "refer",
+     "guard": "contact_details",
+     "action": "removed",
+     "details": [
+      {
+       "kind": "phone",
+       "value": "(888) 332-7337"
+      }
+     ],
+     "answer_after": "For the student spouse benefit, what is the website or phone number of the DEERS where I can update my dependent children details? The detail is not in the documents, but it is available on the Defense Enrollment Eligibility Reporting System (DEERS) website or by calling [contact detail not in the documents, removed]. [GC2627-0159]"
+    }
+   ]
+  },
+  "H:answer_v2": {
+   "n": 40,
+   "fired": 1,
+   "contact_details_removed": 0,
+   "malformed_blocked": 1,
+   "items": [
+    {
+     "item_id": "T30",
+     "item_type": "multihop",
+     "before_status": "answer",
+     "after_status": "insufficient",
+     "guard": "malformed_reply",
+     "action": "blocked",
+     "answer_after": "No answer is shown because the model's reply was incomplete or malformed. Please try again or rephrase the question."
+    }
+   ]
+  }
+ }
+}

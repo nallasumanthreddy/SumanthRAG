@@ -1,0 +1,26 @@
+{
+ "run": "20261128-082738-dev-a925",
+ "conditions": {
+  "A": {
+   "n": 10,
+   "fired": 0,
+   "contact_details_removed": 0,
+   "malformed_blocked": 0,
+   "items": []
+  },
+  "A:answer_v2": {
+   "n": 10,
+   "fired": 0,
+   "contact_details_removed": 0,
+   "malformed_blocked": 0,
+   "items": []
+  },
+  "H:answer_v2": {
+   "n": 10,
+   "fired": 0,
+   "contact_details_removed": 0,
+   "malformed_blocked": 0,
+   "items": []
+  }
+ }
+}
