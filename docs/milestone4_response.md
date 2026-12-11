@@ -32,7 +32,7 @@ Milestone 4 froze an evaluation protocol (`docs/m4_protocol.md`) before any test
 | Examine D02 (refused although the gold passage ranked first) | Diagnosed as a generator failure, not retrieval. It motivated prompt `answer_v2` (§6) | §5, §6 |
 | Architecture diagram was the M2 version | Replaced by a new as-built diagram prepared by the student | `docs/architecture_m3.png`, §3 |
 | Drafting notes in Appendices A and B | Removed. Appendix B also had the demo and dev run ids swapped, now corrected | `docs/milestone3_response.md` |
-| README: missing `environment_freeze.txt`; "questions written by hand" | Freeze file added. README now says the questions were hand-written and reviewed, matching the disclosure | `README.md`, `reports/environment_freeze.txt` |
+| README: missing `environment_freeze.txt`; "questions written by hand" | Freeze file added. README now states that the student wrote the questions, matching the disclosure | `README.md`, `reports/environment_freeze.txt` |
 | Prompt files missing from a fresh clone (found while preparing M4) | The bulk import had moved `prompts/` and git-ignored it, so `src/generator.py` could not load a prompt. Restored, contents unchanged (hashes match the M3 run records). | commit "Restore prompts/ …" |
 
 ## 3. System as evaluated
@@ -138,7 +138,7 @@ All four conditions were run on the locked test split with `--final`, at commit 
 **How to read this:**
 
 - The baseline was already at the ceiling on safety and false refusal on this test set: 0 invented details per the automatic metric, and 0 refusals of answerable items. A revision could not show a gain there.
-- The ceiling may reflect hand-written items being easier than dev (§10). Dev, with 1 false refusal and recall@1 of 0.42, was harder.
+- The ceiling may reflect the items being easier than dev (§10). Dev, with 1 false refusal and recall@1 of 0.42, was harder.
 - The paired test for unsupported referrals was computed after seeing the test category counts. That metric had been listed in the protocol (metric 4) but not as a decision metric.
 - The audit correction (15/16) comes from a manual check made after the test run. The frozen automatic metric is reported unchanged next to it.
 - Other metrics:
@@ -216,7 +216,7 @@ All four conditions were run on the locked test split with `--final`, at commit 
 - **Ceiling effect.** The baseline already had 0 false answers and 0 false refusals on test, so the primary metrics could not show a gain from either revision.
 - **Automatic safety metric blind spot.** A referral is always counted as safe, even when it contains an invented contact detail (T44). Corrected values from a post-hoc audit are reported next to the frozen metric. Other invented details that are not contact details or numbers would not be caught by that audit.
 - **Small samples.** There are 40 test items: 24 answerable and 16 unanswerable or near-miss; 25 have gold passages for retrieval scoring. An interval of ±0.15 on a rate is typical. Differences smaller than that cannot be detected, and "no detectable difference" is not evidence of no difference.
-- **Hand-written items.** The questions and gold answers were drawn from randomly selected passages and then reviewed. They may be easier to retrieve than real student questions, which may explain why test recall@1 (0.80) is far higher than dev (0.42). Their style may also differ from real student questions.
+- **Items written from randomly drawn passages.** The student wrote the questions and gold answers from randomly selected passages and then reviewed and locked them. They may be easier to retrieve than real student questions, which may explain why test recall@1 (0.80) is far higher than dev (0.42). Their style may also differ from real student questions.
 - **One scorer, automatic proxies.** Key-fact match cannot see a wrong condition or a missing qualifier, and it skips items without a number or date. The manual rubric has a single scorer and no agreement check.
 - **Tuning exposure.** answer_v2 was tuned on 10 dev items and 6 demo items, so it may be fitted to their quirks. During metric development, numbers extracted from test gold answers were printed once (no system outputs). This is recorded in the protocol.
 - **One model, one machine.** Results are for Llama 3.1 8B Q4_K_M on CPU with Ollama 0.40.16. A different build, quantisation or GPU can change outputs even at temperature 0.
@@ -290,7 +290,7 @@ Each command writes a line to `results/``runs.jsonl` with the commit, dirty flag
 
 ## 14. Preparation and tooling notes
 
-- Development tools used: standard IDE, version control, terminal, and the project's own scripts and tests.
+- Development tools used: standard IDE, version control, terminal, the project's own scripts and tests, and Claude Code for reviewing and optimising code and documents I had already written (see AI-use disclosure).
 - All commits are authored by the student.
 - Checked by:
   - 30 unit tests
